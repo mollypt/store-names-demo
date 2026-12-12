@@ -11,5 +11,10 @@ export default [
 	{
 		"id": "1CGlgus_jP3zoV14peQa4Szlk_jStY-BzjDx5AQg9jLo",
 		"filepath": "src/data/story-new.json"
+	},
+	{
+		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
+		"filepath": "src/data/gender-copy.csv",
+		"gid": "0"
 	}
 ]

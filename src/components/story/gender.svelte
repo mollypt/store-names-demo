@@ -1,7 +1,7 @@
 
 <script>
 	import Scrolly from "$components/helpers/Scrolly.svelte";
-	import copy from "$data/story-new.json";
+	import copy from "$data/gender-copy.csv";
 	import data from "$data/industry_by_gender.csv";
 	import {
 		scaleLinear,
@@ -13,43 +13,47 @@
 		axisBottom,
 	} from "d3";
 
-	/*** SCROLLY ***/
-	let value = $state(0);
-	let filteredStages = $derived(copy.gender);
-	let currentId = $derived(value !== undefined ? value : 0);
-	let signpost = $state(1);
-
-	// Once the final step is reached, keep the beeswarm permanently.
-	let hasFinished = $state(false);
-
-	$effect(() => {
-		if (currentId === filteredStages.length - 1) {
-			hasFinished = true;
-			signpost = 5;
-		} else if (currentId < 2 && !hasFinished) {
-			signpost = 1;
+	// Scrolly
+	let value = $state(undefined);
+	let activeStep = $state(0)
+	
+	$effect(()=>{ // Avoid undefined at scroll end 
+		if (value !== undefined) {
+			activeStep = value;
 		}
 	});
 
-	const showGrid = $derived(
-		!hasFinished && currentId === 0 && signpost === 1
-	);
+	/* Parse narration csv */
+	const copyArr = copy.map(entry=>entry["copy"])
+	const positionsArr = copy.map(entry=>entry["position"])
+	const highlightKeyArr = copy.map(entry=>{
+		const contents = entry["stores"].split(", ")
+		const allEmpty = contents.every(val => val === "" || val == null);
+		return allEmpty ? [] : entry["stores"].split(", ")
+	})
+	const arrangementArr = copy.map(entry=>entry["showGrid"])
+	const exploreMode = copy.map(entry=>entry["hover"])
+	$inspect('ACTIVE STEP:', activeStep)
 
-	/*** DIMENSIONS ***/
+	// Dimensions
 	let plotWidth = $state(0);
 	let plotHeight = $state(0);
 
 	let margin = {
-		top: 20,
+		top: 24,
 		right: 24,
-		bottom: 48,
+		bottom: 24,
 		left: 24
 	};
 
 	let width = $derived(plotWidth);
 	let height = $derived(plotHeight);
-
-	/*** RESPONSIVE STOREFRONT SIZE ***/
+	const xScale = $derived(
+		scaleLinear()
+			.domain([0, 100])
+			.range([margin.left, width - margin.right])
+	);
+	// Set storefront size 
 	const cols = 8;
 	const rows = Math.ceil(data.length / cols);
 
@@ -58,17 +62,10 @@
 		(width - gridPadding * 2) / cols
 	);
 	const cellHeight = $derived(cellWidth);
-
 	const storeWidth = $derived(cellWidth * 0.98);
 
-	/*** SCALES ***/
-	const xScale = $derived(
-		scaleLinear()
-			.domain([0, 100])
-			.range([margin.left, width - margin.right])
-	);
 
-	/*** INITIAL GRID POSITIONS ***/
+	// Initial grid positions
 	const gridX = (i) => {
 		return (
 			gridPadding +
@@ -85,7 +82,7 @@
 		);
 	};
 
-	/*** BEESWARM POSITIONS ***/
+	// Beeswarm positions
 	let storePositions = $derived.by(() => {
 		if (!width || !height) return [];
 
@@ -99,7 +96,7 @@
 				grid_y: gridY(i),
 				pct_female: d.pct_female,
 				x: scaledX,
-				y: height * 0.48,
+				y: height * 0.53,
 				size: d.total_names
 			};
 		});
@@ -107,7 +104,7 @@
 		const sim = forceSimulation(dataPoints)
 			.force("x", forceX((d) => d.x).strength(2))
 			.force("y", forceY((d) => d.y).strength(0.1))
-			.force("collide", forceCollide(storeWidth * 0.4).iterations(3))
+			.force("collide", forceCollide(storeWidth * 0.38).iterations(3))
 			.alphaDecay(0.02)
 			.stop();
 
@@ -118,7 +115,7 @@
 		return dataPoints;
 	});
 
-	/*** AXIS ***/
+	// Axis setup
 	$effect(() => {
 		if (width > 0) {
 			selectAll("#beeswarm .x-axis")
@@ -133,29 +130,8 @@
 		}
 	});
 
-	/*** SCROLL POSITIONS ***/
-	const stepPositions = [
-		"center", "center", "center", "center",
-		"middle-right", "middle-right", "right", "right",
-		"right", "right"
-	];
-
-	/*** HIGHLIGHTS ***/
-	const highlight_key = [
-		[],
-		[],
-		["hair_salon", "barber"],
-		["garden_center", "florist"],
-		["restaurant"],
-		["pizzeria", "bar", "restaurant"],
-		["restaurant", "diner", "coffee", "bakery"],
-		["furniture_and_home", "antique and vintage"],
-		["furniture_and_home", "antique and vintage"],
-		[]
-	];
-
 	const currentHighlights = $derived(
-		highlight_key[currentId] ?? []
+		highlightKeyArr[activeStep] ?? []
 	);
 
 
@@ -346,64 +322,65 @@ const highlightY = $derived.by(() => {
 	return positions;
 });
 
-	const displayNames = {
-		"child_care": "Child care",
-		"butcher_deli": "Deli",
-		"ice_cream_candy": "Ice cream shop",
-		"books": "Bookstore",
-		"liquor_smoke": "Liquor store",
-		"bike": "Bike shop",
-		"pet": "Pet shop",
-		"auto_retail_service": "Mechanic",
-		"antique and vintage": "Antique & Vintage",
-		"furniture_and_home": "Furniture & Home"
-	}
+const displayNames = {
+	"child_care": "Child care",
+	"butcher_deli": "Deli",
+	"ice_cream_candy": "Ice cream shop",
+	"books": "Bookstore",
+	"liquor_smoke": "Liquor store",
+	"bike": "Bike shop",
+	"pet": "Pet shop",
+	"auto_retail_service": "Mechanic",
+	"antique and vintage": "Antique & Vintage",
+	"furniture_and_home": "Furniture & Home"
+}
 
-	/*** ILLUSTRATION MAPPING ***/
-	const dataNamesToIllustrationNames = {
-		"bowling and arcade": "pizza",
-		"child_care": "daycare",
-		"chinese_restaurant": "chinese",
-		"mexican_restaurant": "mexican",
-		"tattoo": "tattoo",
-		"pizzeria": "pizza",
-		"restaurant": "restaurant",
-		"pub": "pub",
-		"nail_salon": "nail",
-		"boutique": "clothing",
-		"locksmith": "hardware",
-		"pet": "pet",
-		"diner": "diner",
-		"jewelry": "flower-shop",
-		"hair_salon": "hair",
-		"sports_bar": "pub",
-		"sandwich": "diner",
-		"clothes_tailor": "tailor",
-		"antique and vintage": "antiques",
-		"sporting_goods": "sporting",
-		"home_improvement": "plumbing",
-		"butcher_deli": "diner",
-		"theater": "theater",
-		"auto_retail_service": "mechanic",
-		"clothing": "clothing",
-		"florist": "flower-shop",
-		"music": "music",
-		"grocery": "grocery",
-		"liquor_smoke": "liquor",
-		"tech": "tech",
-		"furniture_and_home": "furniture",
-		"drugstore": "drugstore",
-		"ice_cream_candy": "icecream",
-		"books": "bookshop",
-		"bar": "bar",
-		"furniture_home": "furniture",
-		"garden_center": "garden",
-		"coffee": "coffee",
-		"barber": "barber-shop",
-		"bakery": "bakery",
-		"bike": "bike",
-		"car_dealership": "car"
-	};
+const dataNamesToIllustrationNames = {
+	"bowling and arcade": "pizza",
+	"child_care": "daycare",
+	"chinese_restaurant": "chinese",
+	"mexican_restaurant": "mexican",
+	"tattoo": "tattoo",
+	"pizzeria": "pizza",
+	"restaurant": "restaurant",
+	"pub": "pub",
+	"nail_salon": "nail",
+	"boutique": "clothing",
+	"locksmith": "hardware",
+	"pet": "pet",
+	"diner": "diner",
+	"jewelry": "flower-shop",
+	"hair_salon": "hair",
+	"sports_bar": "pub",
+	"sandwich": "diner",
+	"clothes_tailor": "tailor",
+	"antique and vintage": "antiques",
+	"sporting_goods": "sporting",
+	"home_improvement": "plumbing",
+	"butcher_deli": "diner",
+	"theater": "theater",
+	"auto_retail_service": "mechanic",
+	"clothing": "clothing",
+	"florist": "flower-shop",
+	"music": "music",
+	"grocery": "grocery",
+	"liquor_smoke": "liquor",
+	"tech": "tech",
+	"furniture_and_home": "furniture",
+	"drugstore": "drugstore",
+	"ice_cream_candy": "icecream",
+	"books": "bookshop",
+	"bar": "bar",
+	"furniture_home": "furniture",
+	"garden_center": "garden",
+	"coffee": "coffee",
+	"barber": "barber-shop",
+	"bakery": "bakery",
+	"bike": "bike",
+	"car_dealership": "car"
+};
+	$inspect('current position: ', arrangementArr[activeStep])
+	let hoveredCategory = $state(null);
 </script>
 
 <div class="outer-container">
@@ -418,13 +395,12 @@ const highlightY = $derived.by(() => {
 					<g
 						class="axis x-axis"
 						transform="translate(0, {height - margin.bottom})"
-						opacity={(currentId > 0 || signpost === 5) ? 1 : 0}
+						opacity={arrangementArr[activeStep] ? 0 : 1} // show if not grid
 					></g>
 				</svg>
-
 				<div
-					class="axis_labels"
-					style:opacity={(currentId > 0 || signpost === 5) ? 1 : 0}
+					class="axis-labels"
+					style:opacity={arrangementArr[activeStep] ? 0 : 1} // show if not grid
 				>
 					<div class="male">More male</div>
 					<div class="female">More female</div>
@@ -434,13 +410,13 @@ const highlightY = $derived.by(() => {
 					<div class="pct-labels">
 						{#each storePositions as point}
 							<div
-								class="label"
-								class:highlighted={currentHighlights.includes(point.category)}
-								style="left: {point.x}px; top: -5px;"
+								class="pct-label"
+								class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
+								style="left: {point.x}px; top: {margin.top*1.25}px;"
 							>	
-								<!-- <p>
+								<p>
 									{@html (displayNames[point.category] ?? point.category).replaceAll("_", "<br>")}
-								</p>								 -->
+								</p>								
 								<p>{Number(point.pct_female) > 50 ? Number(point.pct_female).toFixed(1) :  100-Number(point.pct_female).toFixed(1)}%<br>{Number(point.pct_female) > 50 ? "female" : "male" }</p>
 							</div>
 						{/each}
@@ -450,9 +426,9 @@ const highlightY = $derived.by(() => {
 						{#each storePositions as point}
 							<line
 								class="line"
-								class:highlighted={currentHighlights.includes(point.category)}
+								class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
 								x1={point.x}
-								y1={margin.top*3}
+								y1={margin.top*1.3}
 								x2={point.x}
 								y2={height - margin.bottom}
 								stroke-dasharray="10"
@@ -464,15 +440,19 @@ const highlightY = $derived.by(() => {
 					{#each storePositions as point, i}
 						<div
 							class="store"
-							class:beeswarm={!showGrid}
-							class:static={showGrid}
-							class:highlighted={currentHighlights.includes(point.category)}
-							class:off={currentId > 1 && currentId < filteredStages.length && !currentHighlights.includes(point.category)}
+							class:beeswarm={!arrangementArr[activeStep]}
+							// class:hover-option={exploreMode[activeStep]}
+							onmouseenter={() => hoveredCategory = point.category}
+							onmouseleave={() => hoveredCategory = undefined }
+							role="img"
+    						aria-label="Storefront illustration"
+							class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
+							class:off={!currentHighlights.includes(point.category) && currentHighlights?.length >0 || (hoveredCategory && point.category !== hoveredCategory && exploreMode[activeStep])}
 							style="
 								--store-width: {storeWidth}px;
-								--offset-y: {showGrid ? 0 : highlightY[i] - point.y}px;
-								left: {showGrid ? point.grid_x : point.x}px;
-								top: {showGrid ? point.grid_y : point.y}px;
+								--offset-y: {arrangementArr[activeStep] ? 0 : highlightY[i] - point.y}px;
+								left: {arrangementArr[activeStep] ? point.grid_x : point.x}px;
+								top: {arrangementArr[activeStep] ? point.grid_y : point.y}px;
 							"
 						>
 							<img
@@ -487,12 +467,12 @@ const highlightY = $derived.by(() => {
 		</div>
 	</div>
 
-	<div class="scrolly-outer {stepPositions[currentId]}">
+	<div class="scrolly-outer {positionsArr[activeStep]}">
 		<Scrolly bind:value>
-			{#each filteredStages as text, num}
+			{#each copyArr as text, num}
 				<div
-					class="step {stepPositions[num]}"
-					class:active={num === currentId}
+					class="step"
+					class:active={num === activeStep}
 					class:hidden={text.length === 0}
 				>
 					<p>{@html text}</p>
@@ -523,7 +503,6 @@ const highlightY = $derived.by(() => {
 		height: 100%;
 		box-sizing: border-box;
 		position: relative;
-		pointer-events: none;
 		background-color: white;
 		padding: 16px;
 	}
@@ -538,46 +517,18 @@ const highlightY = $derived.by(() => {
 		inset: 0;
 		display: block;
 		overflow: visible;
+		pointer-events: none;
 	}
 
 	.storefronts-overlay {
 		position: absolute;
 		inset: 0;
-		pointer-events: none;
+		pointer-events: auto;
 		overflow: visible;
 	}
 
-	/* Percentage labels */
-	.pct-labels {
-		width: 100%;
-		height: 100%;
-		position: absolute;
-		font-family: "Atlas Grotesk";
-		font-size: 12px;
-		/* font-weight:600 */
+	/* ------ Store illustrations ------ */
 
-	}
-
-	.label {
-		position: absolute;
-		opacity: 0;
-		transform: translateX(-50%);
-		text-align: center;
-		transition: opacity 300ms ease;
-		z-index: 30;
-		background-color: white;
-	}
-
-	.label.highlighted {
-		opacity: 1;
-	}
-
-	.label p {
-		margin: 0;
-		text-transform: capitalize;
-	}
-
-	/* Storefront illustrations */
 	.store {
 		width: var(--store-width);
 		position: absolute;
@@ -585,16 +536,13 @@ const highlightY = $derived.by(() => {
 		grid-template-columns: 1fr;
 		grid-template-rows: 1fr;
 		place-items: center;
-
+		pointer-events: auto !important;
 		transform: translate(
 			-50%,
 			calc(-50% + var(--offset-y, 0px))
 		);
 
 		z-index: 8;
-		pointer-events: auto;
-		cursor: pointer;
-
 		transition:
 			left 600ms ease,
 			top 600ms ease,
@@ -606,6 +554,11 @@ const highlightY = $derived.by(() => {
 		width: calc(var(--store-width) * 0.72);
 	}
 
+	.store.hover-option:hover {
+			z-index: 1000 !important;
+			position: absolute;
+		}
+
 	.store .building {
 		grid-column: 1;
 		grid-row: 1;
@@ -615,9 +568,10 @@ const highlightY = $derived.by(() => {
 		display: block;
 		transform: scale(1);
 		transition: transform 300ms ease;
+		pointer-events: auto;
 	}
 
-	.store.static {
+	.store {
 		opacity: 0.9;
 	}
 
@@ -625,61 +579,24 @@ const highlightY = $derived.by(() => {
 		opacity: 0.05;
 	}
 
-	.store.highlighted {
-		z-index: 10;
-		opacity: 1;
-	}
 
-	/* Enlarge on scroll highlight OR hover. */
-	.store.beeswarm.highlighted .building,
-	.store.beeswarm:hover .building {
+	.store.beeswarm.highlighted .building {
 		transform: scale(1.9);
 	}
 
-	.store.beeswarm:hover {
-		z-index: 20;
-	}
-
-	.store .window {
-		grid-column: 1;
-		grid-row: 1;
-		z-index: 1;
-		width: 80%;
-		padding-top: 25%;
-	}
-
-	.store.highlighted .window {
-		opacity: 1;
-	}
-
-	/* Vertical guide lines */
-	.lines {
-		position: absolute;
-		inset: 0;
-		overflow: visible;
-	}
-
-	.line {
-		opacity: 0;
-		transition: opacity 300ms ease;
-	}
-
-	.line.highlighted {
-		opacity: 1;
-		stroke: rgb(154, 168, 180);
-	}
-
-	/* Axis */
-	.axis_labels {
+	/* ------ Axis and annotations ------ */
+	.axis-labels {
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 0;
+		top: 5;
 		display: flex;
 		flex-direction: row;
 		font-weight: 800;
 		font-family: "Atlas Grotesk";
 		transition: opacity 300ms ease;
+		font-size: large;
+		pointer-events: none;
 	}
 
 	.male {
@@ -693,27 +610,77 @@ const highlightY = $derived.by(() => {
 		text-align: right;
 		width: 100%;
 	}
+	.lines {
+		position: absolute;
+		inset: 0;
+		overflow: visible;
+		pointer-events: none;
+	}
 
-	/* Scrollytelling */
+	.line {
+		opacity: 0;
+		transition: opacity 300ms ease;
+		pointer-events: none;
+	}
+
+	.line.highlighted {
+		opacity: 1;
+		stroke: rgb(154, 168, 180);
+	}
+
+	.pct-labels {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		font-family: "Atlas Grotesk";
+		font-size: 12px;
+		pointer-events: none;
+	}
+
+	.pct-label {
+		position: absolute;
+		opacity: 0;
+		transform: translateX(-50%);
+		text-align: center;
+		transition: opacity 300ms ease;
+		z-index: 30;
+		background-color: white;
+		pointer-events: none;
+	}
+
+	.pct-label.highlighted {
+		opacity: 1;
+	}
+
+	.pct-label p {
+		margin: 0;
+		text-transform: capitalize;
+	}
+
+	/* ------ Scrollytelling ------ */
 	.scrolly-outer {
 		display: flex;
 		flex-direction: row;
-		width: 100%;
+		width: 100vw;
 		position: relative;
 		z-index: 2;
+		pointer-events: none;
 	}
 
 	.scrolly-outer.center {
 		justify-content: center;
 	}
-
+	.scrolly-outer.center .step,
+	.scrolly-outer.center-right .step {
+		justify-content: center; /* center p in  box */
+		text-align: center;      
+	}
 
 	.scrolly-outer.right {
 		justify-content: flex-end;
 	}
 
-	.scrolly-outer.middle-right {
-		/* justify-content: flex-end; */
+	.scrolly-outer.center-right {
 		margin-left: 15%;
 		justify-content: center;
 	}
@@ -742,28 +709,11 @@ const highlightY = $derived.by(() => {
 		opacity: 0;
 	}
 
-	.step.active.center,
-	.step.active.middle-right {
-		border-radius: 0.25em;
-		text-align: center;
-	}
-
-	.step.active.right {
-		border-radius: 0.25em 0 0 0.25em;
-		text-align: right;
-	}
-
-	.step.active.left {
-		border-radius: 0 0.25em 0.25em 0;
-		text-align: left;
-	}
-
 	.step p {
 		color: rgb(25, 25, 25);
 		max-width: 20vw;
 		font-size: large;
 		font-family: "Atlas Grotesk";
-
 	}
 
 	/* Smaller screens */
@@ -776,13 +726,13 @@ const highlightY = $derived.by(() => {
 			inset: 10px;
 		}
 
-		.axis_labels {
+		.axis-labels {
 			font-size: 11px;
 		}
 
 		.step p {
 			max-width: 65vw;
-			font-size: medium;
+			font-size: large;
 		}
 	}
 </style>
