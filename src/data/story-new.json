@@ -1,13 +1,32 @@
 {
   "gender": [
     "For one, we have granular expectations concerning gender.",
-    "",
-    "On hair salons, x% of gendered eponyms are traditionally female. <br><br> On barbershops, y% are male.",
-    "The names on garden centers are male 77% of the time. <br><br> Meanwhile, 70% of florist eponyms are female.",
+    "Each business categegory has a different breakdown of traditionally gendered names.",
+    "Hair salons are x percent female, while barbershops are y percent male.",
+    "Nail salons are x percent female, while tattoo parlors are y percent male.",
+    "The names on garden centers are male 77% of the time. <br><br> Conversely, 70% of florist eponyms are female.",
     "Let’s look at restaurants: nearly 70% of their eponyms are male.",
     "But not all food is gendered equally. <br><br> Pizzerias and bars are even more likely to use male names…",
     "…while diners, cafes, and bakeries are relatively more likely to use female names.",
     "Furniture stores use a majority male names but antique and vintage stores lean female.",
-    "The names on clothing stores are mostly female, but the names on jewelry stores are mostly male."
+    "The names on clothing stores are mostly female, but the names on jewelry stores are mostly male.",
+    ""
+  ],
+  "gender-analysis": [
+    "It is impossible to know how closely gendered naming patterns match actual business ownership. An eponymn’s gender does not always reveal the store owner’s gender, and most business names are not eponymous. What matters is that an eponym reveals the <i> kind </i> of person a store owner thinks customers trust.",
+    "At scale, eponyms often follow gender stereotypes. Daycares and pet stores, the two caretaking categories, are among the most female. Businesses related to physical labor are overwhelmingly, almost caricaturally, male. Hardware supplies are essentially masculine.",
+    "However, restaurant eponyms—which we saw are mostly male—invert the traditional idea that women belong in the kitchen.",
+    "Relatedly, most tattoo parlor eponyms are male, but in fact women in the U.S. are more likely to have a tattoo. Are men simply more likely to own a tattoo parlor? Or does a male eponym seem more trustworthy? Whether or not the former is true, I suspect the latter is.",
+    "The distance between related categories is often telling of the subtlety with which we discern gender roles. Food. The fact that jewelry stores skew male, while clothing stores are mostly female, suggests style is the woman’s domain until it becomes luxury.",
+    "Ultimately, though, gender is just one characteristic that influences a name’s popularity across business categories.",
+    "To see this, let’s go for a walk."
+  ],
+  "street": [
+    "Each name gravitates toward certain categories and away from others. <br><br> For example, <b>Noah</b> is by far the most popular name on daycares, commonly referencing Noah's Ark.",
+    "For a tattoo, chances are you're headed to <b>Charlie</b>’s, <b>Lou</b>’s, or—if you're Lucky—<b>Lucky</b>’s.",
+    "We can see the names used most frequently for cultural cuisines, like Chinese restaurants,",
+    "Mexican restaurants,",
+    "pizzerias,",
+    "and pubs."
   ]
 }

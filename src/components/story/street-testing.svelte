@@ -1,7 +1,7 @@
 <script>
 	import Scrolly from "$components/helpers/Scrolly.svelte";
 	import Mini from '$components/story/mini-draft.svelte'
-	import story from "$data/story.json";
+	import story from "$data/story-new.json";
 	let value = $state();
 	
 	let cumulativeDistance = $derived(
@@ -168,11 +168,12 @@
 		"bakery",		
 		"liquor_smoke",
 	]
-
+	let currStepId = $state(0)
 </script>
 
 <div id="scrolly">
 	<div class= "bg">
+		<div class="text-card">{@html copy[currStepId]}</div>
 		<div class= "street" style={`transform: translateX(${-25* (cumulativeDistance>0?cumulativeDistance:1) +25}vw)`}>
 			<div class = "sky"></div>
 			<div id = "sidewalk"></div>
@@ -194,8 +195,9 @@
 		<Scrolly bind:value>
 			{#each script as entry, i}
 				{@const active = value === i}
+				{ currStepId = i }
 				<div class="step" class:active>
-					<p>{@html copy[i]}</p>
+					<!-- <p>{@html copy[i]}</p> -->
 				</div>
 			{/each}
 		</Scrolly>
@@ -238,19 +240,15 @@
 		top: 0%;
 		height: 46%;
 		position: absolute;
-		/* background-color: #1e1e1e; */
-		background: rgb(242, 252, 255);
-		/* background: rgb(177, 238, 255); */
-
 		width: 100%;
 	}
 
 	.ground {
 		top: 46%;
-		height: 60%;
+		height: 55%;
 		position: absolute;
 		/* background-color: #1e1e1e; */
-		background: #fffaf6;
+		background: #fde7d672;
 		width: 100%;
 		z-index: 0;
 	}
@@ -268,28 +266,44 @@
 		transition: filter 400ms ease-in-out,opacity 400ms ease-in-out;
 	}
 
+	.text-card {
+		max-width: 24vw;
+
+		height: fit-content;
+		position: absolute;
+		top: 30%;
+		left: 10%;
+		z-index: 500;
+		padding: 2%;
+		background-color: white;
+		border-radius: 2px;
+		border: 2px solid black;
+		font-size: large;
+		font-family: var(--font-sans);
+	}
 	#sidewalk {
-		top: 45%;
+		top: 47%;
 		height: 5%;
 		opacity: 100%;
 		width: 100%;
 		position: absolute;
-		border-top: 1px solid #160b03;
-		border-bottom: 1px solid #160b03;
+		border-top: 2px solid #160b03;
+		border-bottom: 2px solid #160b03;
 		z-index: 1;
 		margin: auto;
 
 		background: repeating-linear-gradient(
-		-65deg,
-		#fffaf6 0,
-		#fffaf6 250px,
-		#160b03 250px,
-		#160b03 251px
-	);
+        -65deg,
+			#fde7d6 0,
+			#fde7d6 250px,
+			#160b03 250px,
+			#160b03 252px
+		);
 	}
 	.building-container {
 		position: relative;
-		height: 46%;
+		height: 30%;
+		object-fit: contain;
 		flex: 0 0 46%;
 		width: auto;
 	}
@@ -330,7 +344,7 @@
 		justify-content: flex-end;
 		z-index: 10;
 		/* background-color: white; */
-		opacity: 100%;
+		opacity: 0%;
 	}
 
 	.step p {
