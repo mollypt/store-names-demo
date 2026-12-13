@@ -165,7 +165,7 @@ p.next:hover {
     width: 100svw;
     position: relative;
     overflow: hidden;
-    background: rgb(255, 255, 255);
+    background: #fdfaf4;
 }
 
 .buildings-container {
@@ -238,7 +238,7 @@ p.next:hover {
     animation: fadeIn .25s ease-in;
 }
 
-.sidewalk {
+/* .sidewalk {
     box-sizing: border-box;
     position: absolute;
     top: 83%;
@@ -255,10 +255,27 @@ p.next:hover {
         #160b03 250px,
         #160b03 251px
     );
+} */
+
+.sidewalk {
+    position: absolute;
+    top: 83%;
+    height: 8%;
+    width: 100%;
+    border-top: 2px solid #160b03c2;
+    border-bottom: 2px solid #160b03c2;
+    background: repeating-linear-gradient(
+    -65deg,
+        rgb(254, 245, 229) 0,
+        rgb(254, 245, 229) 250px,
+        #160b03c2 250px,
+        #160b03c2 252px
+    );
+    z-index: 0;
 }
 
 .fill-bottom {
-    background-color: #fffaf6;
+    background-color: #fdfaf4;
     position: absolute;
     z-index: 100;
     top: 91%;

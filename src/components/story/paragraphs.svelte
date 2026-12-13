@@ -1,8 +1,8 @@
 <script>
-	import copy from "$data/story.json";
+	import copy from "$data/story-new.json";
 	import {
 	} from "d3";
-	let text = copy["gender-debrief"]
+	let text = copy["gender-analysis"]
 
 	let numGraphs = text.length-1;
 	/*** DIMENSIONS ***/
@@ -19,7 +19,7 @@
 <div class="outer-container">
 	<div class="text-container">
 		{#each text as content, i}
-			<p>{content}</p>
+			<p>{@html content}</p>
 		{/each}
 	</div>
 	<div class="transparent-placeholder"></div>
@@ -28,21 +28,22 @@
 <style>
 
 	.outer-container {
-		background-color: #ffffff;
+		background-color: #fdfaf4;
 		position: relative;
 		width: 100%;
 		align-items: center;
 		display: flex;
 		flex-direction: column;
 		padding: 8%;
-		padding-bottom: 2%;
+		padding-bottom: 6%;
+		padding-top: 4%;
 	}
 
 	.text-container {
 		width: 40vw;
 	}
 	p {
-		font-size: medium;
+		font-size: large;
 		font-family: var(--font-sans);
 	}
 	:global(text) {

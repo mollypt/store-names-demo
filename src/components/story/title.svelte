@@ -43,7 +43,7 @@
 <style>
 
 	.outer-container {
-		background-color: #ffffff;
+		background-color: #fdfaf4;
 		position: relative;
 		width: 100%;
 		align-items: center;
@@ -58,21 +58,22 @@
 		width: 40vw;
 	}
 	p {
-		font-size: medium;
+		font-size: large;
 		font-family: var(--font-sans);
 	}
 	:global(text) {
 		/* font-family: "Atlas Grotesk"; */
 		font-family: var(--font-sans);
-		font-size: large;
+		font-size: x-large;
 		font-weight: 600;
 	}
 	h1 {
 		margin-top: 0px;
-		font-size: 64px;
+		font-size: 72px;
 		font-weight: 600;
-		margin-bottom: 70px;
+		margin-bottom: 50px;
 		font-family: var(--font-sans);
+		color: #f18902;
 	}
 	
 

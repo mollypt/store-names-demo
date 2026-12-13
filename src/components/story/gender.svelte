@@ -33,7 +33,6 @@
 	})
 	const arrangementArr = copy.map(entry=>entry["showGrid"])
 	const exploreMode = copy.map(entry=>entry["hover"])
-	$inspect('ACTIVE STEP:', activeStep)
 
 	// Dimensions
 	let plotWidth = $state(0);
@@ -62,7 +61,7 @@
 		(width - gridPadding * 2) / cols
 	);
 	const cellHeight = $derived(cellWidth);
-	const storeWidth = $derived(cellWidth * 0.98);
+	const gridStoreWidth = $derived(cellWidth * 0.98);
 
 
 	// Initial grid positions
@@ -104,7 +103,7 @@
 		const sim = forceSimulation(dataPoints)
 			.force("x", forceX((d) => d.x).strength(2))
 			.force("y", forceY((d) => d.y).strength(0.1))
-			.force("collide", forceCollide(storeWidth * 0.38).iterations(3))
+			.force("collide", forceCollide(gridStoreWidth * 0.38).iterations(3))
 			.alphaDecay(0.02)
 			.stop();
 
@@ -143,7 +142,7 @@ const highlightY = $derived.by(() => {
 		return positions;
 	}
 
-	const boxSize = storeWidth * 0.9;
+	const boxSize = gridStoreWidth * 0.9;
 	const gap = 50;
 	const collisionDistance = boxSize + gap;
 
@@ -449,7 +448,7 @@ const dataNamesToIllustrationNames = {
 							class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
 							class:off={!currentHighlights.includes(point.category) && currentHighlights?.length >0 || (hoveredCategory && point.category !== hoveredCategory && exploreMode[activeStep])}
 							style="
-								--store-width: {storeWidth}px;
+								--store-width: {gridStoreWidth}px;
 								--offset-y: {arrangementArr[activeStep] ? 0 : highlightY[i] - point.y}px;
 								left: {arrangementArr[activeStep] ? point.grid_x : point.x}px;
 								top: {arrangementArr[activeStep] ? point.grid_y : point.y}px;
@@ -489,7 +488,7 @@ const dataNamesToIllustrationNames = {
 	}
 
 	.sticky-container {
-		background-color: white;
+		background-color: #fdfaf4;
 		width: 98%;
 		height: 100svh;
 		position: sticky !important;
@@ -503,7 +502,7 @@ const dataNamesToIllustrationNames = {
 		height: 100%;
 		box-sizing: border-box;
 		position: relative;
-		background-color: white;
+		background-color: #fdfaf4;
 		padding: 16px;
 	}
 

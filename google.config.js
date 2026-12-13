@@ -14,7 +14,12 @@ export default [
 	},
 	{
 		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
-		"filepath": "src/data/gender-copy.csv",
+		"filepath": "src/data/gender-order.csv",
 		"gid": "0"
+	},
+	{
+		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
+		"filepath": "src/data/street-copy.csv",
+		"gid": "1487840329"
 	}
 ]
