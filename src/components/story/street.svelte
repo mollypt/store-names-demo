@@ -2,8 +2,8 @@
     import Scrolly from "$components/helpers/Scrolly.svelte";
 	import order from "$data/street-order.csv";
     import script from "$data/street-copy.csv";
-    import leaderboard from "$components/story/leaderboard.svelte";
-
+    import Leaderboard from "$components/story/leaderboard.svelte";
+    import nameMap from "$data/category-name-map.csv";
     // Scrolly
 	let value = $state(undefined);
 	let activeStep = $state(0)
@@ -13,6 +13,16 @@
 			activeStep = value;
 		}
 	});
+
+    // get mapping of data names to illustration names
+    const dataToIllustration = Object.fromEntries(
+        nameMap.map(row => [row.data, row.illustration])
+    );
+    const illustrationToData = Object.fromEntries(
+        nameMap.map(row => [row.illustration, row.data])
+    );
+
+    console.log('DATA TO ILLUSTRATION:', dataToIllustration)
 
     const copyArr = ["one", "two", "three"]
     const streetOrder = order.map(entry=>entry.category)
@@ -60,7 +70,7 @@
                         bind:this={storeInfo[i]}
                         />
                         {#if category==visitOrder[activeStep]}
-                            <div class="placeholder"></div>
+                            <Leaderboard category={category} metric="counts"></Leaderboard>
                         {/if}
                     </div>
                 {/each}
@@ -84,6 +94,7 @@
     position: relative;
     width: 100%;
     position: relative;
+    font-family: var(--font-sans);
 }
 
 .sticky-container {
@@ -91,6 +102,8 @@
     top: 0;
     background-color: #fdfaf4;
     position: sticky !important;
+    display: flex;
+    flex-direction: column;
 }
 
 .minimap {
@@ -98,13 +111,20 @@
     width: 40%;
     background-color: rgb(254, 245, 229);
     margin: auto;
-    border: 8px solid rgba(194, 107, 0, 0.593);
+    border: 2px solid rgba(194, 107, 0, 0.593);
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 8;
+    height: 5%;
 }
+
 .street-view-window {
     width: 100%;
-    height: 100%;
+    flex: 0 0 92;
+    height: 92%;
     overflow: hidden;
     position: relative;
+    /* border: 10px solid blue; */
 }
 
 .street-building-strip {
@@ -112,7 +132,7 @@
     flex-direction: row;
     position: relative;
     gap: 0%;
-    height: 90%;
+    height: 97%;
     transition: transform 600ms;
     width: max-content;
 }
@@ -121,7 +141,7 @@
     display: flex;
     flex-direction: column;
     flex: 0 0 auto;
-    gap: 1%;
+    gap: 0%;
     margin-left: -2%;
 }
 
@@ -151,16 +171,16 @@
 .sidewalk {
     position: absolute;
     top: 35.696%;
-    height: 4.25%;
+    height: 4%;
     width: 100%;
     border-top: 2px solid #160b03c2;
     border-bottom: 2px solid #160b03c2;
     background: repeating-linear-gradient(
-    -65deg,
-        #bc7035 0,
-        #bc7035 250px,
-        #160b03c2 250px,
-        #160b03c2 252px
+    -60deg,
+        #f7c7b3 0,
+        #f7c7b3 200px,
+        #160b03c2 200px,
+        #160b03c2 202px
     );
     z-index: 0;
 }
@@ -173,12 +193,14 @@
 
 .narration-container {
     background-color: white;
-    border: 1px solid black;
+    border: 2px solid black;
     width: 20%;
     position: absolute;
+    border-radius: 5px;
     top: 60%;
     left: 10%;
     padding: 1%;
+    z-index: 200;
 
 }
 
