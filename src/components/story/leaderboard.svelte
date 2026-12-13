@@ -72,8 +72,8 @@ let xScale = $derived(scaleLinear()
         color: black;
         width: 100%;
         padding: 0;
-        text-transform: uppercase;
-        font-size: x-small;
+        text-transform: capitalize;
+        font-size: small;
         gap: 8%;
         justify-content: center;
     }
@@ -84,8 +84,8 @@ let xScale = $derived(scaleLinear()
     }
 
     .heading p.name {
-        flex: 0 0 60;
-        width: 60%;
+        flex: 0 0 50;
+        width: 50%;
     }
 
     .heading p.metric {
@@ -127,12 +127,12 @@ let xScale = $derived(scaleLinear()
     }
 
     .entry .entry-bar-outline {
-        flex: 0 0 60;
-        width: 60%;
-        border: 1.5px solid black;
+        flex: 0 0 50;
+        width: 50%;
+        border: 1.5px solid rgb(49, 49, 49);
         box-sizing: border-box;
         z-index: 20 !important;
-        border-radius: 5px;
+        border-radius: 2px;
         position: relative;
         display: flex;
         overflow: hidden;
@@ -140,18 +140,18 @@ let xScale = $derived(scaleLinear()
 
     .entry .entry-bar-outline .entry-bar-fill {
         position: absolute;
-        background-color: rgb(0, 204, 255);
+        background-color: rgb(150, 210, 255);
         top: -1.5px; /*account for parent border */
         left: -1.5px; 
-        opacity: .5;
-        border-radius: 5px 0px 0px 5px;
+        opacity: .3;
+        border-radius: 3px 0px 0px 3x;
         width: calc(var(--bar-width) + 3px);
         height: calc(100% + 3px);
         z-index: 0;
     }
 
     .entry .entry-bar-outline .entry-bar-fill.top {
-        opacity: 1;
+        opacity: .8;
         border-radius: 5px 5px 5px 5px;
     }
 
@@ -162,6 +162,7 @@ let xScale = $derived(scaleLinear()
         text-transform: capitalize;
         color: black;
         position: relative;
+        font-size: large;
     }
     .entry .entry-value {
         flex: 0 0 10;

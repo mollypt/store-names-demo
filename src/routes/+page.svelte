@@ -9,7 +9,7 @@
 	import version from "$utils/version.js";
 	import Street from "../components/story/street-testing.svelte";
 	import StreetNew from "../components/story/street.svelte";
-
+	import ExploreSection from "../components/story/explore.svelte";
 	import GameReverse from "../components/story/guessing_game_reverse.svelte";
     import { tick } from "svelte";
 
@@ -49,8 +49,9 @@
 		<Title />
 	</div>	
 	<Gender startStage={0} endStage={3} introScroll={true}/>
-	<PostGender></PostGender>
-	<StreetNew></StreetNew>
+	<PostGender></PostGender> 
+	 <StreetNew></StreetNew>
+	 <ExploreSection></ExploreSection>
 {/if} 
 <!-- <Minicontainer categories={["total","bakery", "pizzeria", "pub"]} hue = "red"></Minicontainer>  -->
 <!-- <Minicontainer categories={["auto_retail_service", "locksmith", "home_improvement"]} hue = "blue"></Minicontainer> -->
