@@ -1,5 +1,8 @@
 <script>
 	import "$styles/app.css";
+    import storeOrders from "$data/quiz-order.csv"
+    import script from "$data/quiz-script.csv"
+    import nameMap from "$data/category-name-map.csv";
 
 	/*** SCROLLY ***/
 	let value = $state(-1);
@@ -16,39 +19,23 @@
 
 	let { sendIntroCompleteStatus }  = $props();
 
+    // get mapping of data names to illustration names
+    const dataToIllustration = Object.fromEntries(
+        nameMap.map(row => [row.data, row.illustration])
+    );
+    const illustrationToData = Object.fromEntries(
+        nameMap.map(row => [row.illustration, row.data])
+    );
+
 	const roundCorrect = $state([0, 0, 0]) // 0 = unanswered, 1 = correct, -1 = incorrect
 
 	let chosenAnswer = $state(-1)
 
-	const textByRound = [
-		{
-			"title": '"Let\'s grab pizza!" your friend says.',
-			"sub": "One of these stores—Carolyn's, Tony's, or Gary's—is far more likely than the others to be a pizzeria.<br><br>Which is it?"
-		},
-		{
-			"title": '"Then, I need to make a quick stop at the hardware store."',
-			"sub": "Which one is most likely to be a hardware store?"
-		},
-		{
-			"title": "Before heading off, let's try the new ice cream shop!",
-			"sub": "Which one is most likely to be an ice cream shop?"
-		}
-	]
+    const textByRound = script.map(entry=>({title: entry.title, subtitle: entry.subtitle, reveal: entry.reveal}))
 	const answerIndices = [1, 2, 1]
-	const storesByRound = [
-		["pizza", "pizza", "pizza"],
-		["hardware","hardware","hardware"],
-		["icecream", "icecream","icecream"]
-	]
-	const namesByRound = [
-		["Carol", "Tony", "Gary"],
-		["Carol", "Tony", "Gary"],
-		["Millie", "Tony", "Rob"],
-	]
+	const storesByRound = storeOrders.filter(row=>row.level==="quiz").map(entry=>[entry.store1, entry.store2,entry.store3])
+    const answerIndicesByRound = storeOrders.filter(row=>row.level==="reveal").map(entry=>[entry.store1, entry.store2,entry.store3])
 
-	const revealText = [
-		"Tony's is by far more likely than Carolyn's or Gary's to be a pizzeria."
-	]
 	function incrementRound() {
 		if (currentRound<2) currentRound+=1
 		if (currentRound==2) sendIntroCompleteStatus(true)
@@ -58,16 +45,16 @@
 <div class="street-container">
 	{#if !currentRoundReveal}
 		<h3 class="title-text">{textByRound[currentRound].title}</h3>
-		<p class="subtitle-text">{@html textByRound[currentRound].sub}</p>
+		<p class="subtitle-text">{@html textByRound[currentRound].subtitle}</p>
 	{/if}
 	<div class="buildings-container">
 		{#each storesByRound[currentRound] as store, i}
 		<div class="building-container {`round-${currentRound}`}">
 			{#if !currentRoundReveal}
-				<img class="blank" src="src/data/guessing-game/{store}-gray-{i+1}.png" alt="storefront" >
-				<img class="full" src="src/data/guessing-game/{store}-fill-{i+1}.png" alt="storefront" 
+				<img class="blank" src="src/data/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png" alt="storefront" >
+				<img class="full" src="src/data/guessing-game/{dataToIllustration[store]}-fill-{i+1}.png" alt="storefront" 
 				onclick={() => {
-					roundCorrect[currentRound]= (i==answerIndices[currentRound]) ? "correct" : "incorrect"
+					roundCorrect[currentRound]= (i==answerIndicesByRound[currentRound]) ? "correct" : "incorrect"
 					chosenAnswer = i;
 					currentRoundReveal=true;
 				}	
@@ -75,8 +62,8 @@
 				{:else}
 				{#if i == chosenAnswer}
 					<div class="reveal-text-container">
-						<h4 class="verdict">{i==answerIndices[currentRound] ? "Correct!" : "Incorrect!"}</h4>
-						<p>{revealText[currentRound]}</p>
+						<h4 class="verdict">{i==answerIndicesByRound[currentRound] ? "Correct!" : "Incorrect!"}</h4>
+						<p>{textByRound[currentRound].reveal}</p>
 						<p class="next" onclick={() => { 
 							incrementRound(); }} 
 							role="presentation">	
@@ -86,7 +73,7 @@
 
 			<img
 				class={i == answerIndices[currentRound] ? "full revealed" : "reveal"}
-				src="src/data/guessing-game/{store}-{(i==answerIndices[currentRound]) ? "fill" : "reveal"}-{i+1}.png"
+				src="src/data/guessing-game/{dataToIllustration[store]}-{(i==answerIndices[currentRound]) ? "fill" : "reveal"}-{i+1}.png"
 				alt="storefront"
 				onclick={() => {
 					roundCorrect[currentRound] = (i == answerIndices[currentRound]) ? "correct" : "incorrect";
@@ -190,12 +177,15 @@ p.next:hover {
 }
 
 .reveal-text-container {
-    width: 60%;
+    display: flex;
+    flex-direction: column;
+    width: 55%;
+    gap: 2%;
 	margin: auto;
     font-family: var(--font-sans);
     text-align: center;
 	position: absolute;
-	bottom: 61%;
+	bottom: 60%;
 }
 
 /* Building images */
@@ -238,25 +228,6 @@ p.next:hover {
     animation: fadeIn .25s ease-in;
 }
 
-/* .sidewalk {
-    box-sizing: border-box;
-    position: absolute;
-    top: 83%;
-    height: 8%;
-    width: 100%;
-    margin: 0;
-    z-index: 0;
-    border-top: 1px solid #160b03;
-    border-bottom: 1px solid #160b03;
-    background: repeating-linear-gradient(
-        -65deg,
-        #fde7d6 0,
-        #fde7d6 250px,
-        #160b03 250px,
-        #160b03 251px
-    );
-} */
-
 .sidewalk {
     position: absolute;
     top: 83%;
@@ -289,6 +260,7 @@ p.next:hover {
     height: 20px;
     width: 20px;
     border-radius: 50%;
+    aspect-ratio: 1 / 1;
 }
 
 .progress-dot.current {
