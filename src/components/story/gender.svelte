@@ -378,7 +378,6 @@ const dataNamesToIllustrationNames = {
 	"bike": "bike",
 	"car_dealership": "car"
 };
-	$inspect('current position: ', arrangementArr[activeStep])
 	let hoveredCategory = $state(null);
 </script>
 
@@ -592,7 +591,7 @@ const dataNamesToIllustrationNames = {
 		display: flex;
 		flex-direction: row;
 		font-weight: 800;
-		font-family: "Atlas Grotesk";
+		font-family: var(--font-sans);
 		transition: opacity 300ms ease;
 		font-size: large;
 		pointer-events: none;
@@ -699,9 +698,9 @@ const dataNamesToIllustrationNames = {
 
 	.step.active {
 		opacity: 1;
-		background: rgba(255, 255, 255, 0.969);
+		background: rgba(255, 255, 255, 0.98);
 		align-items: center;
-		border: 2px solid black;
+		border: 3px solid black;
 	}
 
 	.step.hidden {
@@ -710,7 +709,7 @@ const dataNamesToIllustrationNames = {
 
 	.step p {
 		color: rgb(25, 25, 25);
-		max-width: 20vw;
+		max-width: 23svw;
 		font-size: large;
 		font-family: "Atlas Grotesk";
 	}

@@ -73,7 +73,7 @@
 		font-weight: 600;
 		margin-bottom: 50px;
 		font-family: var(--font-sans);
-		color: #f18902;
+		color: #382000;
 	}
 	
 

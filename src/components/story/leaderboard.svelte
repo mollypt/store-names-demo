@@ -1,5 +1,5 @@
 <script>
-import counts from "$data/name_counts_by_industry.csv"
+import count from "$data/name_counts_by_industry.csv"
 import percents from "$data/_name_distributions.csv"
 import {
     scaleLinear,
@@ -7,8 +7,11 @@ import {
 import { flip } from 'svelte/animate';
 import nameMap from "$data/category-name-map.csv";
 
-
-let { category, metric } = $props()
+let color = {
+    "count": "#96d2ff",
+    "percent": "#f57542"
+}
+let { category, metric, showValues, numberRows  } = $props()
 // get mapping of data names to illustration names
 const dataToIllustration = Object.fromEntries(
     nameMap.map(row => [row.data, row.illustration])
@@ -20,8 +23,8 @@ const illustrationToData = Object.fromEntries(
 let dataCategory = $derived(illustrationToData[category] ?? category)
 
 
-let data = $derived(metric=="percents" ? percents : counts);
-let sortedNames = $derived(data.sort((a, b) => b[dataCategory]-a[dataCategory]).slice(0,10));
+let data = $derived(metric=="percent" ? percents : count);
+let sortedNames = $derived(data.sort((a, b) => b[dataCategory]-a[dataCategory]).slice(0,numberRows));
 let barWidth = $state(0)
 
 const maxValue = $derived(data.reduce(
@@ -41,15 +44,19 @@ let xScale = $derived(scaleLinear()
         <div class="entries-container">
             {#each sortedNames as name,i (name.name)} 
             <div class="entry">
-                <div class="entry-rank">{i+1}</div>
+                <div class="entry-rank" class:visible={i === 0 || showValues}>{i+1}</div>
                 <div class="entry-bar-outline" bind:clientWidth={barWidth}>
                     <div class="entry-bar-fill" 
                     style:--bar-width="{xScale(name[dataCategory])}px"
+                    style:--fill-color="{color[metric]}"
                     class:top={i === 0}
                     ></div>
                     <div class="entry-name">{name.name}</div>
                 </div>
-                <div class="entry-value">{name[dataCategory]}</div>
+                <div class="entry-value" 
+                class:visible={i === 0 || showValues}>
+                    {metric==="count" ? parseInt(name[dataCategory]).toLocaleString() : (name[dataCategory]* 100).toFixed(1)}
+                </div>
             </div>
             {/each}
         </div>
@@ -71,11 +78,12 @@ let xScale = $derived(scaleLinear()
         flex-direction: row;
         color: black;
         width: 100%;
-        padding: 0;
+        padding-bottom: .2%;
         text-transform: capitalize;
         font-size: small;
-        gap: 8%;
+        gap: 4%;
         justify-content: center;
+        opacity: .5;
     }
 
     .heading p {
@@ -115,7 +123,7 @@ let xScale = $derived(scaleLinear()
         flex-direction: row;
         flex: 0 0 8;
         height: 8%;
-        gap: 8%;
+        gap: 4%;
         justify-content: center;
         align-items: center; /* vertically center content on line */
     }
@@ -124,15 +132,21 @@ let xScale = $derived(scaleLinear()
         flex: 0 0 10;
         width: 10%;
         text-align: right;
+        opacity: 0
+    }
+
+    .entry .entry-rank.visible {
+        opacity: 1;
     }
 
     .entry .entry-bar-outline {
         flex: 0 0 50;
         width: 50%;
-        border: 1.5px solid rgb(49, 49, 49);
+        border: 1.8px solid #000000;
+        opacity: 1;
         box-sizing: border-box;
         z-index: 20 !important;
-        border-radius: 2px;
+        border-radius: 3px;
         position: relative;
         display: flex;
         overflow: hidden;
@@ -140,7 +154,7 @@ let xScale = $derived(scaleLinear()
 
     .entry .entry-bar-outline .entry-bar-fill {
         position: absolute;
-        background-color: rgb(150, 210, 255);
+        background-color: var(--fill-color);
         top: -1.5px; /*account for parent border */
         left: -1.5px; 
         opacity: .3;
@@ -160,7 +174,6 @@ let xScale = $derived(scaleLinear()
         padding: 1.5%;
         padding-left: 2%;
         text-transform: capitalize;
-        color: black;
         position: relative;
         font-size: large;
     }
@@ -168,5 +181,10 @@ let xScale = $derived(scaleLinear()
         flex: 0 0 10;
         width: 10%;
         text-align: left;
+        opacity: 0
+    }
+
+    .entry .entry-value.visible {
+        opacity: 1
     }
 </style>

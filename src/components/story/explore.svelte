@@ -26,17 +26,51 @@
 
     let markerOpacityScale = $derived(scaleLinear()
         .domain([0, numericmarkers[0]])    
-        .range([.5, 1]))
+        .range([.6, 1]))
 
     let currentSortOrder = $state("count")
-    $inspect(currentSortOrder)
 
     let sortedNames = $derived(
         currentSortOrder==="count"
         ? [...nameCounts, ...numericMarkersToInsert].sort((a, b) => b.count - a.count)
         : [...nameCounts, ...alphaMarkersToInsert].sort((a, b) => a.name.localeCompare(b.name)));
-    $inspect("data:", sortedNames)
 
+    let selectedName = $state()
+
+    let modalElement = $state();
+    let listContainer = $state();;
+
+    let modalTop = $state()
+    let modalLeft = $state()
+
+    /* gets x and y of name button */
+    function handleSelectName(name) {
+        selectedName = selectedName === name ? null : name;
+    }
+
+    /* sets modal position according to modal width and clicked x, y*/
+    $effect(()=> {
+        if (!modalElement || !listContainer || !selectedName ) return;
+        const containerRect = listContainer.getBoundingClientRect();
+
+        const modalW = modalElement.getBoundingClientRect().width
+        const nameButton = document.querySelector(".selected")
+        const nameButtonW = nameButton.getBoundingClientRect().width;
+        
+        const nameButtonLeft = nameButton.getBoundingClientRect().left;
+        const nameButtonCenter = nameButtonLeft + nameButtonW/2
+        
+        let tryModalLeft = nameButtonCenter - containerRect.left - modalW/2;
+        if (tryModalLeft > 0) {
+            // check right
+            let tryModalRight = nameButtonCenter + containerRect.left + modalW/2;
+            if (tryModalRight > containerRect.width) modalLeft = containerRect.width - modalW
+            // original position was fine
+            else modalLeft = tryModalLeft
+        } else modalLeft = 0
+
+        modalTop = nameButton.getBoundingClientRect().bottom - containerRect.top;
+    })
 </script>
     <div class="content-container">
         <div class="options-container">
@@ -50,7 +84,7 @@
                 >Alphabetical</button>
         </div>
 
-        <div class="name-list-container">
+        <div class="name-list-container" bind:this={listContainer}>
             {#each sortedNames as entry, i}
                 {#if isNumeric(entry.name) && currentSortOrder == "count"}
                     <div class="marker-container count" style:--opacity-val="{markerOpacityScale(parseInt(entry.name))}">
@@ -61,11 +95,28 @@
                         <div class="marker">{entry.name}</div>
                     </div>
                 {:else}
-                    <div class="name-container">
+                    <button class="name-container" 
+                        class:selected={entry.name===selectedName}
+                        onclick={()=>handleSelectName(entry.name, event)}
+                        >
                         <div class="name">{entry.name}</div>
-                    </div>
+                    </button>
                 {/if}
             {/each}
+            {#if selectedName}
+                <div class="modal" bind:this={modalElement}
+                    style:left="{modalLeft}px"
+                    style:top="{modalTop}px"
+                >
+                    <button class="x" onclick={() => selectedName = null}>×</button>
+                    <h2>{selectedName}</h2>
+                    <div class="details-container">
+                        <div class="geo detail"></div>
+                        <div class="top-categories detail"></div>
+                        <div class="concentration-categories detail"></div>
+                    </div>
+                </div>
+            {/if}
         </div>
     </div>
 
@@ -75,6 +126,7 @@
         width: 100%;
         padding: 2% 4%;
         font-family: var(--font-sans);
+        background-color: #fdfaf4;
     }
 
     .options-container {
@@ -99,25 +151,36 @@
     }
 
     .name-list-container {
-        font-size: x-large;
+        font-size: large;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
         text-transform: capitalize;
+        position: relative;
     }
 
     .name-container {
-        padding: .28% .6%;
+        padding: .1% .4%;
+        opacity: .7
 
     }
 
-    .name-container:hover {
+    .name-container:hover,
+    .name-container.selected {
         outline: 3px solid black;
         background-color: rgb(255, 98, 77);
+        opacity: 1;
         color: white;
         border-radius: 5px;
         cursor: pointer;
+    }
+
+
+    button {
+        all: unset; /* Strips default button borders, background, and padding */
+        cursor: pointer;
+        display: block; /* Restores block layout if replacing a div */
     }
 
     .marker-container {
@@ -127,16 +190,53 @@
         opacity: var(--opacity-val);
         border-radius: 3px;
         font-weight: 600;
-        padding: .28% .6%;
+        padding: .1% .6%;
+        text-decoration: underline;
 
     }
 
     .marker-container.alpha {
-        color: rgb(100, 229, 130);
+        color: rgb(232, 121, 46);
     }
     .marker {
-        font-size: x-large;
+        font-size: large;
         border-radius: 3px; 
+    }
+
+    .modal {
+        position: absolute;
+        z-index: 50;
+        background-color: white;
+        border: 2px solid black;
+        width: 80svw;
+        height: 40svh;
+        padding: 1%;
+        box-sizing: border-box;
+    }
+
+    .modal .x {
+        border: none;
+        top: 0.5rem;
+        right: 0.5rem;
+        line-height: 1;
+        background: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+        position: absolute;
+    }
+
+    .modal .details-container {
+        display: flex;
+        flex-direction: row;
+        gap: 1%;
+        height: 50%;
+        margin: auto;
+        justify-content: center;
+    }
+
+    .modal .details-container .detail {
+        border: 1px solid black;
+        width: 32%;
     }
 
 </style>

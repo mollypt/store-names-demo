@@ -22,33 +22,45 @@
         nameMap.map(row => [row.illustration, row.data])
     );
 
-    console.log('DATA TO ILLUSTRATION:', dataToIllustration)
 
-    const copyArr = ["one", "two", "three"]
     const streetOrder = order.map(entry=>entry.category)
-    const visitOrder = script.map(entry=>entry.categoryToVisit)
+    const visitOrder = script.map(entry=>entry.categoryToVisit.split(","))
+    const metricOrder = script.map(entry=>entry.metric)
+    const copyArr = script.map(entry=>entry.narration)
+
     $inspect('VISIT ORDER: ', visitOrder)
+    $inspect('STREET ORDER: ', streetOrder)
     let viewport;
     let viewportWidth = $state(0);
     let storeInfo = $state([]);
     let offset = $state(0);
 
     let activeStoreIndex = $derived(
-        streetOrder.indexOf(visitOrder[activeStep])
+        visitOrder[activeStep].map(v=>{
+            return streetOrder.indexOf(v)}
+        )
     );
 
     // Calculate offset to center store you are visiting
     function center() {
-        const el = storeInfo[activeStoreIndex];
-        if (!el || !viewport) return;
-        offset = viewportWidth / 2 -
-            (el.offsetLeft + el.offsetWidth / 2);
+        if (activeStoreIndex.length===1) {
+            const el = storeInfo[activeStoreIndex[0]];
+            if (!el || !viewport) return;
+            offset = viewportWidth / 2 - (el.offsetLeft + el.offsetWidth / 2);
+        }
+        else {
+            const elStart = storeInfo[activeStoreIndex[0]];
+            const elEnd = storeInfo[activeStoreIndex[1]];
+            if (!elStart || !elEnd || !viewport) return;
+            const startCenter = elStart.offsetLeft + elStart.offsetWidth / 2;
+            const endCenter = elEnd.offsetLeft + elEnd.offsetWidth / 2;
+            offset = viewportWidth / 2 - (startCenter + endCenter) / 2;    
+        }
     }
-
+ 
     // Update offset when active step changes
     $effect(() => {
-        const index = activeStoreIndex;
-        if (!viewportWidth || !storeInfo[index]) return;
+        if (!viewportWidth || !storeInfo[activeStoreIndex[0]]) return;
 
         center();
 });
@@ -56,7 +68,7 @@
 </script>
 <div class="outer-container">
     <div class="sticky-container">
-        <div class="narration-container">{copyArr[activeStep]}</div>
+        <div class="narration-container">{@html copyArr[activeStep]}</div>
         <div class="minimap"></div>
         <div class="street-view-window" bind:this={viewport} bind:clientWidth={viewportWidth}>
             <div class="street-building-strip" style:transform="translateX({offset}px)">
@@ -64,13 +76,13 @@
                     <div class="store-column">
                         <img
                         class="store-img"
-                        src="src/data/full/{category}.png"
+                        src="src/data/full/{dataToIllustration[category] ?? category}.png"
                         alt="storefront"
-                        class:on={category==visitOrder[activeStep]}
+                        class:on={visitOrder[activeStep].includes(category)}
                         bind:this={storeInfo[i]}
                         />
-                        {#if category==visitOrder[activeStep]}
-                            <Leaderboard category={category} metric="counts"></Leaderboard>
+                        {#if visitOrder[activeStep].includes(category)}
+                            <Leaderboard category={category} metric={metricOrder[activeStep]} showRank={false} numberRows=10></Leaderboard>
                         {/if}
                     </div>
                 {/each}
@@ -80,10 +92,7 @@
     </div>
     <Scrolly bind:value>
         {#each copyArr as text, num}
-            <div
-                class="step"
-            >
-            </div>
+            <div class="step"></div>
         {/each}
     </Scrolly>
 </div>
@@ -116,6 +125,7 @@
     flex-direction: row;
     flex: 0 0 8;
     height: 5%;
+    opacity: 0; /* do later */
 }
 
 .street-view-window {
@@ -133,7 +143,7 @@
     position: relative;
     gap: 0%;
     height: 97%;
-    transition: transform 600ms;
+    transition: transform 700ms;
     width: max-content;
 }
 
@@ -142,7 +152,7 @@
     flex-direction: column;
     flex: 0 0 auto;
     gap: 0%;
-    margin-left: -2%;
+    margin-left: -.5%;
 }
 
 .placeholder {
@@ -177,16 +187,16 @@
     border-bottom: 2px solid #160b03c2;
     background: repeating-linear-gradient(
     -60deg,
-        #f7c7b3 0,
-        #f7c7b3 200px,
-        #160b03c2 200px,
-        #160b03c2 202px
+        #f7d6b300 0, /* color: f7d6b3 */
+        #f7d6b300 200px, 
+        #160b036c 200px,
+        #160b036c 202px
     );
     z-index: 0;
 }
 
 .step {
-    height: 90svh;
+    height: 75svh;
     box-sizing: content-box;
     /* margin-bottom: 100vh; */
 }
@@ -194,13 +204,14 @@
 .narration-container {
     background-color: white;
     border: 2px solid black;
-    width: 20%;
+    width: 22.5%;
     position: absolute;
     border-radius: 5px;
-    top: 60%;
-    left: 10%;
+    top: 50%;
+    left: 3%;
     padding: 1%;
     z-index: 200;
+    font-size: large;
 
 }
 
