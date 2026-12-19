@@ -1,89 +1,173 @@
+
 <script>
-import count from "$data/name_counts_by_industry.csv"
-import percents from "$data/_name_distributions.csv"
-import {
-    scaleLinear,
-} from "d3";
-import { flip } from 'svelte/animate';
-import nameMap from "$data/category-name-map.csv";
+    import count from "$data/name_counts_by_industry.csv";
+    import percents from "$data/_name_distributions.csv";
+    import { scaleLinear } from "d3";
+    import nameMap from "$data/category-name-map.csv";
 
-let color = {
-    "count": "#96d2ff",
-    "percent": "#f57542"
-}
-let { category, metric, showValues, numberRows  } = $props()
-// get mapping of data names to illustration names
-const dataToIllustration = Object.fromEntries(
-    nameMap.map(row => [row.data, row.illustration])
-);
-const illustrationToData = Object.fromEntries(
-    nameMap.map(row => [row.illustration, row.data])
-);
+    let { category = null, metric, showValues, numberRows, name = null } = $props();
 
-let dataCategory = $derived(illustrationToData[category] ?? category)
+    let containerWidth = $state(0);
+    let entriesHeight = $state(0);
 
+    const color = {
+        count: "#96d2ff",
+        percent: "#f57542"
+    };
 
-let data = $derived(metric=="percent" ? percents : count);
-let sortedNames = $derived(data.sort((a, b) => b[dataCategory]-a[dataCategory]).slice(0,numberRows));
-let barWidth = $state(0)
+    // Map data names to illustration names
+    const illustrationToData = Object.fromEntries(
+        nameMap.map(row => [row.illustration, row.data])
+    );
 
-const maxValue = $derived(data.reduce(
-    (max, d) => Math.max(max, parseFloat(d[dataCategory])),0))    
-    
-let xScale = $derived(scaleLinear()
-    .domain([0, maxValue])    
-    .range([0, barWidth]));
+    let listEntries = $state([]);
 
+    $effect(() => {
+        let data = metric === "percent" ? percents : count;
+
+        if (category) {
+            let dataCategory = illustrationToData[category] ?? category;
+
+            let sortedNames = [...data]
+                .sort((a, b) => b[dataCategory] - a[dataCategory])
+                .slice(0, numberRows);
+
+            listEntries = sortedNames.map(entry => ({
+                label: entry.name,
+                value: entry[dataCategory]
+            }));
+
+        } else if (name) {
+            let nameData = data.find(d => d.name === name);
+            if (!nameData) return;
+
+            let categoryCountsForName = Object.entries(nameData)
+                .sort((a, b) => b[1] - a[1])
+                .filter(a =>
+                    a[0] !== "" &&
+                    a[0] !== "total" &&
+                    a[0] !== "name" &&
+                    a[0] !== "gender"
+                )
+                .slice(0, numberRows);
+
+            listEntries = categoryCountsForName.map(entry => ({
+                label: entry[0],
+                value: entry[1]
+            }));
+        }
+    });
+
+    // Measure the actual available height for the entries
+    let rowHeight = $derived(
+        entriesHeight / Math.max(listEntries.length, 1)
+    );
+
+    // Bar height is proportional to available row height
+    let barHeight = $derived(rowHeight * 0.87);
+
+    // Typography follows bar height, with sensible limits
+    let fontSize = $derived(
+        Math.max(10, Math.min(30, barHeight * 0.55, containerWidth * 0.08))
+    );
+
+    let barWidth = $state(0);
+
+    const maxValue = $derived(
+        listEntries.reduce(
+            (max, d) => Math.max(max, parseFloat(d.value) || 0),
+            0
+        )
+    );
+
+    let xScale = $derived(
+        scaleLinear()
+            .domain([0, maxValue || 1])
+            .range([0, barWidth])
+    );
 </script>
-    <div class="column-container">
-        <div class="heading">
-            <p class="rank">Rank</p>
-            <p class="name">Name</p>
-            <p class="metric">{metric}</p>
-        </div>
-        <div class="entries-container">
-            {#each sortedNames as name,i (name.name)} 
+
+<div class="column-container" bind:clientWidth={containerWidth}>
+    <div class="heading">
+        <p class="rank">Rank</p>
+        <p class="name">Name</p>
+        <p class="metric">{metric === "percent" ? "%" : metric}</p>
+    </div>
+
+    <div class="entries-container" bind:clientHeight={entriesHeight}>
+        {#each listEntries as entry, i (entry.label)}
             <div class="entry">
-                <div class="entry-rank" class:visible={i === 0 || showValues}>{i+1}</div>
-                <div class="entry-bar-outline" bind:clientWidth={barWidth}>
-                    <div class="entry-bar-fill" 
-                    style:--bar-width="{xScale(name[dataCategory])}px"
-                    style:--fill-color="{color[metric]}"
-                    class:top={i === 0}
-                    ></div>
-                    <div class="entry-name">{name.name}</div>
+                <div
+                    class="entry-rank"
+                    class:visible={i === 0 || showValues}
+                >
+                    {i + 1}
                 </div>
-                <div class="entry-value" 
-                class:visible={i === 0 || showValues}>
-                    {metric==="count" ? parseInt(name[dataCategory]).toLocaleString() : (name[dataCategory]* 100).toFixed(1)}
+
+                <div
+                    class="entry-bar-outline"
+                    bind:clientWidth={barWidth}
+                    style:height="{barHeight}px"
+                >
+                    <div
+                        class="entry-bar-fill"
+                        style:--bar-width="{xScale(entry.value)}px"
+                        style:--fill-color="{color[metric]}"
+                        class:top={i === 0}
+                    ></div>
+
+                    <div
+                        class="entry-name"
+                        style:font-size="{fontSize}px"
+                    >
+                        {entry.label}
+                    </div>
+                </div>
+
+                <div
+                    class="entry-value"
+                    class:visible={i === 0 || showValues}
+                >
+                    {metric === "count"
+                        ? parseInt(entry.value).toLocaleString()
+                        : (entry.value * 100).toFixed(1)}
                 </div>
             </div>
-            {/each}
-        </div>
+        {/each}
     </div>
+</div>
+
 <style>
-	.column-container {
-		width: 100%;
+    .column-container {
+        width: 100%;
         height: 100%;
-		align-items: center;
-		white-space: nowrap;
-		overflow: visible;
+        min-width: 0;
+        min-height: 0;
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         font-family: var(--font-sans);
-	}
+        box-sizing: border-box;
+        padding: 1%;
+    }
 
     .heading {
         display: flex;
         flex-direction: row;
+        flex: 0 0 auto;
         color: black;
         width: 100%;
         padding-bottom: .2%;
         text-transform: capitalize;
-        font-size: small;
-        gap: 4%;
-        justify-content: center;
+        font-size: .75rem;
+        /* gap: 6%; */
+        /* justify-content: center; */
         opacity: .5;
+        margin-bottom: 2px;
+        justify-content: space-between;
+
     }
 
     .heading p {
@@ -92,19 +176,21 @@ let xScale = $derived(scaleLinear()
     }
 
     .heading p.name {
-        flex: 0 0 50;
-        width: 50%;
+        flex: 0 0 65%;
+        width: 65%;
     }
 
     .heading p.metric {
-        flex: 0 0 10;
-        width: 10%;
-        text-align: left;
+        flex: 0 0 15%;
+        width: 15%;
+        text-align: right;
+        overflow: visible;
+        min-width: max-content;
     }
 
-    .heading p.rank{
-        flex: 0 0 10;
-        width: 10%;
+    .heading p.rank {
+        flex: 0 0 12%;
+        width: 12%;
         text-align: right;
     }
 
@@ -112,27 +198,34 @@ let xScale = $derived(scaleLinear()
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        flex: 1;   
+        gap: 3px;
+        flex: 1 1 0;
         width: 100%;
-        padding-top: 2%;
-        padding-bottom: 2%;
-    }   
+        min-height: 0;
+        box-sizing: border-box;
+        padding: 2% 0;
+    }
 
     .entry {
         display: flex;
         flex-direction: row;
-        flex: 0 0 8;
-        height: 8%;
-        gap: 4%;
-        justify-content: center;
-        align-items: center; /* vertically center content on line */
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        /* gap: 6%; */
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        overflow: hidden;
+
     }
 
     .entry .entry-rank {
-        flex: 0 0 10;
-        width: 10%;
+        flex: 0 0 12%;
+        width: 12%;
         text-align: right;
-        opacity: 0
+        opacity: 0;
+        font-size: small;
     }
 
     .entry .entry-rank.visible {
@@ -140,25 +233,26 @@ let xScale = $derived(scaleLinear()
     }
 
     .entry .entry-bar-outline {
-        flex: 0 0 50;
-        width: 50%;
-        border: 1.8px solid #000000;
+        flex: 0 0 65%;
+        width: 65%;
+        border: 2.75px solid rgb(0, 0, 0);
         opacity: 1;
         box-sizing: border-box;
-        z-index: 20 !important;
-        border-radius: 3px;
+        z-index: 20;
+        border-radius: 4px;
         position: relative;
         display: flex;
+        align-items: center;
         overflow: hidden;
     }
 
     .entry .entry-bar-outline .entry-bar-fill {
         position: absolute;
         background-color: var(--fill-color);
-        top: -1.5px; /*account for parent border */
-        left: -1.5px; 
+        top: -1.5px;
+        left: -1.5px;
         opacity: .3;
-        border-radius: 3px 0px 0px 3x;
+        border-radius: 3px 0 0 3px;
         width: calc(var(--bar-width) + 3px);
         height: calc(100% + 3px);
         z-index: 0;
@@ -166,25 +260,49 @@ let xScale = $derived(scaleLinear()
 
     .entry .entry-bar-outline .entry-bar-fill.top {
         opacity: .8;
-        border-radius: 5px 5px 5px 5px;
+        border-radius: 5px;
     }
 
     .entry .entry-bar-outline .entry-name {
-        z-index: 100;
-        padding: 1.5%;
+        z-index: 1;
+        padding: 0;
         padding-left: 2%;
-        text-transform: capitalize;
+        text-transform: uppercase;
         position: relative;
-        font-size: large;
+        font-family: "Carnaby Street Blowout";
+        letter-spacing: 0.04em;
+        line-height: 1;
     }
+
     .entry .entry-value {
-        flex: 0 0 10;
-        width: 10%;
-        text-align: left;
-        opacity: 0
+        flex: 0 0 15%;
+        width: 15%;
+        text-align: right;
+        opacity: 0;
+        font-size: small;
+        min-width: max-content;
     }
 
     .entry .entry-value.visible {
-        opacity: 1
+        opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+        .heading,
+        .entry .entry-value,
+        .entry .entry-rank {
+            font-size: .6rem;
+        }
+        .entry .entry-bar-outline {
+            flex: 0 0 55%;
+            width: 50%;
+            border: 2px solid rgb(0, 0, 0);
+
+        }
+
+        .heading p.name {
+            flex: 0 0 55%;
+            width: 55%;
+        }
     }
 </style>
