@@ -1,4 +1,12 @@
-categoryToVisit
-pet
-pizza
-daycare
+categoryToVisit,metric,narration
+"child_care,pet",count,Noah is the most common name on daycares and pet shops.<br><br>Both caregories commonly reference Noah's Ark.
+"hair_salon,nail_salon",count,"Kim, which can appear as either a first or last name, is the most popular name on both hair and nail salons. "
+chinese,count,"We can see the most common names on cuisines like Chinese restaurants,"
+mexican,count,"Mexican restuarants,"
+pizzeria,count,"pizzerias,"
+pub,count,and pubs.
+"auto_retail_service,home_improvement",count,"Looking at the top names, auto mechanics and home improvement services are pretty similar (and generic)."
+"auto_retail_service,home_improvement",percent,"Instead, let's look at the names most <b>concentrated</b> in each category.<br><br>43% of all Conrad's are mechanics, and almost 30% of Aaron's are home improvement and repair."
+"auto_retail_service,home_improvement",percent,tk
+clothes_tailor,percent,"Sometimes one name stands apart, like Sun on tailors. "
+nail_salon,percent,and Le and nail salons. 

@@ -1,0 +1,14 @@
+copy,stores,position,showGrid,hover
+"For one, storefront eponyms reflect our gender expections. ",,center,TRUE,
+Each business categegory has a different breakdown of traditionally male and female names.,,center,,
+"For example, hair salons are x female, while barbershops are x male. ","hair_salon, barber",center,,
+"Meanwhile, auto mechanics and hardware stores have the greatest share of male names. ","auto_retail_service, locksmith",,,
+"Hair salons are x percent female, while barbershops are y percent male.","hair_salon, barber",center,,
+"Nail salons are x percent female, while tattoo parlors are y percent male.","tattoo, nail_salon",center,,
+"The names on garden centers are male 77% of the time. <br><br> Conversely, 70% of florist eponyms are female.","garden_center, florist",center,,
+Let’s look at restaurants: nearly 70% of their eponyms are male.,restaurant,center-right,,
+But not all food is gendered equally. <br><br> Pizzerias and bars are even more likely to use male names…,"pizzeria, bar, restaurant",center-right,,
+"…while diners, cafes, and bakeries are relatively more likely to use female names.","restaurant, diner, coffee, bakery",center-left,,
+Furniture stores use a majority male names but antique and vintage stores lean female.,"furniture_and_home, antique and vintage",center,,
+"The names on clothing stores are mostly female, but the names on jewelry stores are mostly male.","furniture_and_home, antique and vintage",center,,
+,,,,TRUE

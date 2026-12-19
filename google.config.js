@@ -26,5 +26,15 @@ export default [
 		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
 		"filepath": "src/data/street-order.csv",
 		"gid": "461629582"
+	},
+	{
+		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
+		"filepath": "src/data/quiz-order.csv",
+		"gid": "670352853"
+	},
+	{
+		"id": "1X3WNK82JHpa8v9Sb6_0naffyMIOrNaGatXLo_AQhDzY",
+		"filepath": "src/data/quiz-script.csv",
+		"gid": "1145883707"
 	}
 ]
