@@ -74,13 +74,15 @@
             <div class="street-building-strip" style:transform="translateX({offset}px)">
                 {#each streetOrder as category, i}
                     <div class="store-column">
+                        <div class="store-img-container">
                         <img
-                        class="store-img"
-                        src="src/data/full/{dataToIllustration[category] ?? category}.png"
-                        alt="storefront"
-                        class:on={visitOrder[activeStep].includes(category)}
-                        bind:this={storeInfo[i]}
-                        />
+                            class="store-img"
+                            src="src/data/full/{dataToIllustration[category] ?? category}.png"
+                            alt="storefront"
+                            class:on={visitOrder[activeStep].includes(category)}
+                            bind:this={storeInfo[i]}
+                            />
+                        </div>
                         {#if visitOrder[activeStep].includes(category)}
                             <div class="leaderboard-container">
                                 <Leaderboard category={category} metric={metricOrder[activeStep]} showRank={false} numberRows=9></Leaderboard>
@@ -96,7 +98,11 @@
     </div>
     <Scrolly bind:value>
         {#each copyArr as text, num}
-            <div class="step"></div>
+            <div class="step">
+                <div class="mobile-narration">
+                    {@html text}
+                </div>
+            </div>
         {/each}
     </Scrolly>
 </div>
@@ -170,6 +176,9 @@
     margin: auto;
 }
 
+.store-img-container {
+    display: contents;
+}
 .store-img {
     width: auto;
     height: 51%;
@@ -185,15 +194,6 @@
     opacity: 1
 }
 
-.sky {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 39.05%;
-    background-color: rgb(232, 242, 251);
-    z-index: 0;
-}
 .sidewalk {
     position: absolute;
     top: 39.05%;
@@ -219,7 +219,7 @@
 }
 
 .leaderboard-container {
-    width: 70%;
+    width: 75%;
     margin: auto;
     height: 100%;
     /* border: 1px solid black; */
@@ -236,7 +236,79 @@
     padding: 1%;
     z-index: 200;
     font-size: large;
-
 }
 
+.mobile-narration {
+    display: none;
+}
+
+/* switch to vertical scroll narration on mobile */
+@media (max-width: 600px) {
+    .narration-container {
+        display: none;
+    }
+
+    .step {
+        position: relative;
+        height: 90svh;
+        box-sizing: content-box;
+    }
+
+
+    .mobile-narration {
+        display: block;
+        position: absolute;
+        top: 50svh;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        background: white;
+        border: 2px solid black;
+        border-radius: 2px;
+        padding: 3%;
+        width: 70%;
+        margin: 0 auto;
+        opacity: 1;
+        text-align: center;
+        transition: opacity 300ms ease;
+    }
+
+    .store-column {
+        max-width: 50svw;
+        overflow: hidden;
+        gap: 0%;
+        margin-left: 0%;
+        gap: 5%;
+    }
+
+    .leaderboard-container {
+        width: 100%;
+        margin: auto;
+        height: 100%;
+        /* border: 1px solid black; */
+        border: 1px solid black;
+    }
+
+    .store-img-container {
+        display: flex;
+        flex: 0 0 38%;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .store-img {
+        width: 48svw;
+        height: auto;
+        flex: 0 0 auto;
+        object-fit: contain;
+        opacity: .2;
+        transition: opacity 0.3s ease-in-out;
+        z-index: 5;
+        margin-top: -10%;
+        margin-bottom: -10%;
+    }
+
+    .sidewalk {
+        top: 37.05%;
+    }
+}
 </style>
