@@ -211,16 +211,6 @@
     z-index: 0;
 }
 
-.road {
-    position: absolute;
-    background-color: rgb(240, 240, 240);
-    left: 0;
-    width: 100%;
-    height: 100%;
-    top: 42.6%;
-    z-index: 0;
-
-}
 
 .step {
     height: 75svh;
