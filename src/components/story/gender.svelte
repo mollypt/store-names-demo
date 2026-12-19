@@ -483,12 +483,12 @@ const dataNamesToIllustrationNames = {
 <style>
 	.outer-container {
 		position: relative;
-		width: 100%;
+		width: 100svw;
 	}
 
 	.sticky-container {
 		background-color: #fdfaf4;
-		width: 98%;
+		width: 100%;
 		height: 100svh;
 		position: sticky !important;
 		top: 0;
