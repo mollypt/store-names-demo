@@ -41,7 +41,7 @@
         )
     );
 
-    // Calculate offset to center store you are visiting
+    // Calculate offset to current store 
     function center() {
         if (activeStoreIndex.length===1) {
             const el = storeInfo[activeStoreIndex[0]];
@@ -69,7 +69,7 @@
 <div class="outer-container">
     <div class="sticky-container">
         <div class="narration-container">{@html copyArr[activeStep]}</div>
-        <div class="minimap"></div>
+        <!-- <div class="minimap"></div> -->
         <div class="street-view-window" bind:this={viewport} bind:clientWidth={viewportWidth}>
             <div class="street-building-strip" style:transform="translateX({offset}px)">
                 {#each streetOrder as category, i}
@@ -82,11 +82,15 @@
                         bind:this={storeInfo[i]}
                         />
                         {#if visitOrder[activeStep].includes(category)}
-                            <Leaderboard category={category} metric={metricOrder[activeStep]} showRank={false} numberRows=10></Leaderboard>
+                            <div class="leaderboard-container">
+                                <Leaderboard category={category} metric={metricOrder[activeStep]} showRank={false} numberRows=9></Leaderboard>
+                            </div>
                         {/if}
                     </div>
                 {/each}
+                <!-- <div class="sky"></div> -->
                 <div class="sidewalk"></div>
+                <!-- <div class="road"></div> -->
             </div>
         </div>
     </div>
@@ -116,7 +120,7 @@
 }
 
 .minimap {
-    height: 5%;
+    height: 2%;
     width: 40%;
     background-color: rgb(254, 245, 229);
     margin: auto;
@@ -125,13 +129,13 @@
     flex-direction: row;
     flex: 0 0 8;
     height: 5%;
-    opacity: 0; /* do later */
+    opacity: 0;
 }
 
 .street-view-window {
     width: 100%;
     flex: 0 0 92;
-    height: 92%;
+    height: 99%;
     overflow: hidden;
     position: relative;
     /* border: 10px solid blue; */
@@ -142,17 +146,19 @@
     flex-direction: row;
     position: relative;
     gap: 0%;
-    height: 97%;
+    height: 99%;
     transition: transform 700ms;
     width: max-content;
+    /* background-color: aliceblue; */
 }
 
 .store-column {
     display: flex;
     flex-direction: column;
     flex: 0 0 auto;
-    gap: 0%;
+    gap: 3.5%;
     margin-left: -.5%;
+    /* border: 1px solid blue; */
 }
 
 .placeholder {
@@ -166,22 +172,32 @@
 
 .store-img {
     width: auto;
-    height: 50%;
+    height: 51%;
     flex: 0 0 50%;
     opacity: .2;
     transition: opacity 0.3s ease-in-out;
     z-index: 5;
-    margin-top: -15%;
+    margin-top: -10%;
+    margin-bottom: -10%;
 }
 
 .store-img.on {
     opacity: 1
 }
 
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 39.05%;
+    background-color: rgb(232, 242, 251);
+    z-index: 0;
+}
 .sidewalk {
     position: absolute;
-    top: 35.696%;
-    height: 4%;
+    top: 39.05%;
+    height: 3.5%;
     width: 100%;
     border-top: 2px solid #160b03c2;
     border-bottom: 2px solid #160b03c2;
@@ -195,10 +211,28 @@
     z-index: 0;
 }
 
+.road {
+    position: absolute;
+    background-color: rgb(240, 240, 240);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    top: 42.6%;
+    z-index: 0;
+
+}
+
 .step {
     height: 75svh;
     box-sizing: content-box;
     /* margin-bottom: 100vh; */
+}
+
+.leaderboard-container {
+    width: 70%;
+    margin: auto;
+    height: 100%;
+    /* border: 1px solid black; */
 }
 
 .narration-container {
