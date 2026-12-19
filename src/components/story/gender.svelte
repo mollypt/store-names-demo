@@ -412,10 +412,10 @@ const dataNamesToIllustrationNames = {
 								class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
 								style="left: {point.x}px; top: {margin.top*1.25}px;"
 							>	
-								<p>
+								<p class="category">
 									{@html (displayNames[point.category] ?? point.category).replaceAll("_", "<br>")}
-								</p>								
-								<p>{Number(point.pct_female) > 50 ? Number(point.pct_female).toFixed(1) :  100-Number(point.pct_female).toFixed(1)}%<br>{Number(point.pct_female) > 50 ? "female" : "male" }</p>
+								</p>		
+								<p class="value">{(Number(100-point.pct_female)).toFixed(1)} / {(Number(point.pct_female)).toFixed(1)}</p>
 							</div>
 						{/each}
 					</div>
@@ -642,10 +642,14 @@ const dataNamesToIllustrationNames = {
 		text-align: center;
 		transition: opacity 300ms ease;
 		z-index: 30;
-		background-color: white;
+		background-color: #fdfaf4;
+		font-weight: 600;
 		pointer-events: none;
 	}
 
+	.pct-label .value {
+		color: gray;
+	}
 	.pct-label.highlighted {
 		opacity: 1;
 	}
