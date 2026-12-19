@@ -1,7 +1,9 @@
 <script>
 	import data from "$data/name_counts_by_industry.csv"
     import Button from "$components/ui/Button.svelte";
-
+    import Leaderboard from "$components/story/leaderboard.svelte";
+    import { flip } from "svelte/animate";
+    
     import {
         scaleLinear,
     } from "d3";
@@ -48,29 +50,14 @@
         selectedName = selectedName === name ? null : name;
     }
 
-    /* sets modal position according to modal width and clicked x, y*/
-    $effect(()=> {
-        if (!modalElement || !listContainer || !selectedName ) return;
-        const containerRect = listContainer.getBoundingClientRect();
+    $effect(() => {
+        document.body.style.overflow = selectedName ? "hidden" : "";
 
-        const modalW = modalElement.getBoundingClientRect().width
-        const nameButton = document.querySelector(".selected")
-        const nameButtonW = nameButton.getBoundingClientRect().width;
-        
-        const nameButtonLeft = nameButton.getBoundingClientRect().left;
-        const nameButtonCenter = nameButtonLeft + nameButtonW/2
-        
-        let tryModalLeft = nameButtonCenter - containerRect.left - modalW/2;
-        if (tryModalLeft > 0) {
-            // check right
-            let tryModalRight = nameButtonCenter + containerRect.left + modalW/2;
-            if (tryModalRight > containerRect.width) modalLeft = containerRect.width - modalW
-            // original position was fine
-            else modalLeft = tryModalLeft
-        } else modalLeft = 0
+        return () => {
+            document.body.style.overflow = "";
+        };
+    });
 
-        modalTop = nameButton.getBoundingClientRect().bottom - containerRect.top;
-    })
 </script>
     <div class="content-container">
         <div class="options-container">
@@ -85,7 +72,8 @@
         </div>
 
         <div class="name-list-container" bind:this={listContainer}>
-            {#each sortedNames as entry, i}
+            {#each sortedNames as entry, i (entry.name)}
+            <div class="name-item" animate:flip={{ duration: 500 }} >
                 {#if isNumeric(entry.name) && currentSortOrder == "count"}
                     <div class="marker-container count" style:--opacity-val="{markerOpacityScale(parseInt(entry.name))}">
                         <div class="marker">{entry.name}</div>
@@ -97,25 +85,43 @@
                 {:else}
                     <button class="name-container" 
                         class:selected={entry.name===selectedName}
+                        class:off={selectedName}
                         onclick={()=>handleSelectName(entry.name, event)}
                         >
                         <div class="name">{entry.name}</div>
                     </button>
                 {/if}
+            </div>
             {/each}
+     
             {#if selectedName}
+                <button
+                    type="button"
+                    class="modal-backdrop"
+                    aria-label="Close modal"
+                    onclick={() => selectedName = null}
+                ></button>
+                {#key selectedName}
                 <div class="modal" bind:this={modalElement}
-                    style:left="{modalLeft}px"
-                    style:top="{modalTop}px"
+                    // style:left="{modalLeft}px"
+                    // style:top="{modalTop}px"
                 >
                     <button class="x" onclick={() => selectedName = null}>×</button>
                     <h2>{selectedName}</h2>
                     <div class="details-container">
                         <div class="geo detail"></div>
-                        <div class="top-categories detail"></div>
-                        <div class="concentration-categories detail"></div>
+                        <div class="top-categories detail">
+                            <!-- <img src="src/data/full/barbershop.png" alt="drawing of pizzeria">
+
+                            <Leaderboard metric="count" showValues={true} numberRows=6 name={selectedName}></Leaderboard> -->
+                        </div>
+                        <div class="concentration-categories detail">
+                            <img src="src/data/full/pizza.png" alt="drawing of pizzeria">
+                            <Leaderboard metric="percent" showValues={true} numberRows=5 name={selectedName}></Leaderboard>
+                        </div>
                     </div>
                 </div>
+                {/key}
             {/if}
         </div>
     </div>
@@ -125,8 +131,10 @@
     .content-container {
         width: 100%;
         padding: 2% 4%;
-        font-family: var(--font-sans);
+        /* font-family: var(--font-sans); */
         background-color: #fdfaf4;
+        font-family: "Carnaby Street Blowout";
+
     }
 
     .options-container {
@@ -151,19 +159,20 @@
     }
 
     .name-list-container {
-        font-size: large;
+        font-size: 1.7rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
         text-transform: capitalize;
         position: relative;
+        gap: .75%;
     }
 
     .name-container {
-        padding: .1% .4%;
-        opacity: .7
-
+        padding: 1% 5%;
+        opacity: .5;
+        color: rgba(0, 0, 0, 0.395);
     }
 
     .name-container:hover,
@@ -178,10 +187,11 @@
 
 
     button {
-        all: unset; /* Strips default button borders, background, and padding */
+        all: unset; /* Strip default button borders, background, padding */
         cursor: pointer;
-        display: block; /* Restores block layout if replacing a div */
+        display: block; /* Restore block layout if replacing div */
     }
+
 
     .marker-container {
         display: flex;
@@ -204,14 +214,32 @@
     }
 
     .modal {
-        position: absolute;
+        position: fixed;
         z-index: 50;
-        background-color: white;
-        border: 2px solid black;
-        width: 80svw;
-        height: 40svh;
+        background-color: #fdfaf4;
+        border: 4px solid black;
+        border-radius: 3px;
+        width: 80%;
+        height: 88svh;
         padding: 1%;
         box-sizing: border-box;
+        animation: fade-in 300ms ease-in-out;
+        display: flex;
+        flex-direction: column;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+
+    h2 {
+        margin: 1.5%;
+        margin-bottom: 0;
     }
 
     .modal .x {
@@ -225,18 +253,109 @@
         position: absolute;
     }
 
+
     .modal .details-container {
-        display: flex;
-        flex-direction: row;
-        gap: 1%;
-        height: 50%;
-        margin: auto;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3%;
+        width: 100%;
+        padding: 2%;
+        min-height: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        flex: 1; /* container takes up remaining height of modal flex col */
     }
 
     .modal .details-container .detail {
-        border: 1px solid black;
-        width: 32%;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        box-sizing: border-box;
+        background-color: white;
+        padding: 2% 8%;
+        overflow-y: auto;
+        border: 1.5px solid black;
+    }
+
+    .top-categories,
+    .concentration-categories {
+        display: flex;
+        flex-direction: column;
+        gap: 3%;
+        /* padding: 18%; */
+        box-sizing: border-box;
+    }
+
+    .detail img {
+        height: 45%;
+        width: auto;
+        object-fit: contain;
+        margin-bottom: -8%;
+        margin-top: -7%;
+    }
+
+    /* intermediate with horiz scroll */
+    @media (max-width: 1000px) {
+        .modal {
+            width: 94%;
+            height: 94svh;
+            padding: 3%;
+        }
+
+        .modal .details-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(300px, 1fr));
+            grid-template-rows: 1fr;
+            gap: 3%;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .modal .details-container .detail {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .detail img {
+            height: 250px;
+            max-width: 100%;
+        }
+    }
+
+    /* ~ mobile: vertical scroll through modal */
+
+    @media (max-width: 600px) {
+        .modal {
+            width: 94%;
+            height: 94svh;
+            padding: 3%;
+        }
+
+        .modal .details-container {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(3, minmax(250px, auto));
+            gap: 3%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .modal .details-container .detail {
+            height: auto;
+            min-height: 430px;
+        }
+
+        .detail img {
+            height: 180px;
+            max-width: 100%;
+        }
+    }
+
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 49;
+        background: rgba(255, 255, 255, 0.682);
     }
 
 </style>
