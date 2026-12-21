@@ -85,7 +85,7 @@
 
 <div class="street-container">
 
-    <!-- The heading and reveal share this fixed-height area, so the street never shifts. -->
+    <!-- heading and reveal share fixed-height area -->
     <div class="text-container" class:revealing={currentRoundReveal}>
         {#if currentRoundReveal}
             <div class="round-reveal-text">
@@ -125,7 +125,7 @@
                             {@const isCorrect = i === answerIndices[roundIndex]}
                             <div class="building-container round-{roundIndex}">
                                 {#if !isRevealed}
-                                    <!-- Unrevealed storefront -->
+                                    <!-- blank storefront -->
                                     <img
                                         class="blank"
                                         src="src/data/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png"
@@ -190,9 +190,7 @@
 
 <style>
 
-/* --------------------------------
-   TITLES AND TEXT
--------------------------------- */
+/* TITLES AND TEXT */
 
 .text-container {
     width: 100%;
