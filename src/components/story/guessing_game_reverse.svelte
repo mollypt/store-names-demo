@@ -1,4 +1,3 @@
-
 <script>
     import "$styles/app.css";
     import storeOrders from "$data/quiz-order.csv";
@@ -86,16 +85,29 @@
 
 <div class="street-container">
 
-    <!-- Title and subtitle stay stationary -->
-    {#if !currentRoundReveal}
-        <h3 class="title-text">
-            {textByRound[currentRound].title}
-        </h3>
-
-        <p class="subtitle-text">
-            {@html textByRound[currentRound].subtitle}
-        </p>
-    {/if}
+    <!-- The heading and reveal share this fixed-height area, so the street never shifts. -->
+    <div class="text-container" class:revealing={currentRoundReveal}>
+        {#if currentRoundReveal}
+            <div class="round-reveal-text">
+                <h3 class="verdict">
+                    {roundCorrect[currentRound] === "correct" ? "Correct!" : "Incorrect!"}
+                </h3>
+                <p>{textByRound[currentRound].reveal}</p>
+                <p
+                    class="next"
+                    onclick={incrementRound}
+                    role="presentation"
+                >Next stop &gt;&gt;</p>
+            </div>
+        {:else}
+            <h3 class="title-text">
+                {textByRound[currentRound].title}
+            </h3>
+            <p class="subtitle-text">
+                {@html textByRound[currentRound].subtitle}
+            </p>
+        {/if}
+    </div>
 
     <!-- Moving street viewport -->
     <div class="street-viewport">
@@ -129,23 +141,6 @@
                                         role="presentation"
                                     />
                                 {:else}
-                                    <!-- Verdict and explanation -->
-                                    {#if isActive && i === chosenAnswer}
-                                        <div class="reveal-text-container">
-                                            <h4 class="verdict">
-                                                {isCorrect ? "Correct!" : "Incorrect!"}
-                                            </h4>
-
-                                            <p>{textByRound[roundIndex].reveal}</p>
-                                            <p
-                                                class="next"
-                                                onclick={incrementRound}
-                                                role="presentation"
-                                            > Next stop &gt;&gt;</p>
-
-                                        </div>
-                                    {/if}
-
                                     <!-- Revealed storefront -->
                                     <img
                                         class={isCorrect ? "full revealed" : "reveal"}
@@ -199,19 +194,68 @@
    TITLES AND TEXT
 -------------------------------- */
 
-.title-text {
-    font-family: var(--font-sans);
-    position: absolute;
-    font-size: xx-large;
-    top: 6%;
+.text-container {
     width: 100%;
+    flex: 0 0 40%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1rem 0;
+}
+.text-container.revealing {
+    justify-content: center;
+}
+.title-text {
+    font-family: "Carnaby Street Blowout";
+    /* position: absolute; */
+    font-size: 3rem;
+    width: 60%;
     text-align: center;
+    text-overflow: wrap;
     font-weight: bold;
     z-index: 20;
+    margin: auto;
+}
+
+.subtitle-text {
+    font-family: var(--font-sans);
+    /* position: absolute; */
+    width: 60%;
+    text-align: center;
+    text-overflow: wrap;
+    font-weight: 500;
+    z-index: 20;
+    font-size: medium;
+    margin: 0 auto;
+}
+
+.round-reveal-text {
+    width: 20%;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    text-align: center;
+    line-height: 1.35;
+    overflow-x: wrap;
+    gap: 2%;
+}
+
+.round-reveal-text p {
+    margin: 0.35rem 0;
+    text-overflow: wrap;
 }
 
 .verdict {
     font-weight: bold;
+    margin: 0 0 0.35rem;
 }
 
 p {
@@ -228,16 +272,6 @@ p.next:hover {
     cursor: pointer;
 }
 
-.subtitle-text {
-    font-family: var(--font-sans);
-    position: absolute;
-    top: 17%;
-    width: 100%;
-    text-align: center;
-    font-weight: 500;
-    z-index: 20;
-    font-size: medium;
-}
 
 .street-container {
     height: 100svh;
@@ -245,13 +279,16 @@ p.next:hover {
     position: relative;
     overflow: hidden;
     background: #fffdfa;
-    --ground: 82.5svh;
+    --ground: 45.5svh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* STREET */
 
 .street-viewport {
-    height: 100%;
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
     overflow: hidden;
     position: relative;
@@ -271,6 +308,7 @@ p.next:hover {
     flex: 0 0 33.333333%;
     width: 33.333333%;
     height: 100%;
+    min-height: 0;
     overflow: hidden;
     background: #fdfaf4;
 }
@@ -281,8 +319,7 @@ p.next:hover {
     display: flex;
     flex-direction: row;
     width: 96%;
-    height: 84.5svh;
-    height: var(--ground);
+    height: min(var(--ground), 100%);
     margin: auto;
     position: relative;
     z-index: 5;
@@ -300,18 +337,6 @@ p.next:hover {
     min-width: 0;
 }
 
-.reveal-text-container {
-    display: flex;
-    flex-direction: column;
-    width: 55%;
-    gap: 2%;
-    margin: auto;
-    font-family: var(--font-sans);
-    text-align: center;
-    position: absolute;
-    bottom: 60%;
-}
-
 /* BUILDING IMAGES */
 
 .building-container img {
@@ -320,7 +345,7 @@ p.next:hover {
     height: auto;
     flex-shrink: 0;
     margin: 0;
-    max-height: 64%;
+    /* max-height: 64%; */
 }
 
 .building-container .blank {
@@ -347,9 +372,8 @@ p.next:hover {
 .sidewalk {
     position: absolute;
     /* top: 83%; */
-    top: 84.5svh;
-    top: calc(var(--ground)-1);
-    height: 7%;
+    top: calc(var(--ground) - 1px);
+    height: 8%;
     width: 100%;
     border-top: 2px solid #160b03c2;
     border-bottom: 2px solid #160b03c2;
@@ -435,7 +459,7 @@ p.next:hover {
 /* TABLET */
 
 @media (max-width: 900px) {
-    .street-container { --ground: 82svh; }
+    .street-container { --ground: 82%; }
     .title-text {
         font-size: clamp(1.5rem, 4vw, 2rem);
         top: 5%;
@@ -456,7 +480,7 @@ p.next:hover {
     }
 
     .building-container img {
-        max-height: 60%;
+        /* max-height: 60%; */
         object-fit: contain;
         object-position: bottom center;
     }
@@ -472,14 +496,14 @@ p.next:hover {
     }
 
     .sidewalk {
-        height: 5svh;
+        height: 3svh;
     }
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
-    .street-container { --ground: 70svh; } /* closer to center */
+    .street-container { --ground: 82%; }
     .title-text {
         top: 4%;
         font-size: clamp(1.35rem, 6vw, 1.8rem);
@@ -513,12 +537,10 @@ p.next:hover {
         object-position: bottom center;
     }
 
-    .reveal-text-container {
-        width: 85%;
-        bottom: 59%;
-        gap: 1%;
+    .round-reveal-text {
+        width: 50%;
         font-size: 0.82rem;
-        line-height: 1.35;
+        line-height: 1.3;
     }
 
     .verdict {
@@ -582,8 +604,8 @@ p.next:hover {
         font-size: 0.78rem;
     }
 
-    .reveal-text-container {
-        width: 90%;
+    .round-reveal-text {
+        width: 94%;
         font-size: 0.75rem;
     }
 
