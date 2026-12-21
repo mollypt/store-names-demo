@@ -3,7 +3,7 @@
 	import { browser } from "$app/environment";
 	import Meta from "$components/Meta.svelte";
 	import Title from "$components/story/title.svelte";
-	import PostGender from "$components/story/paragraphs.svelte";
+	import Paragraphs from "$components/story/paragraphs.svelte";
 	import Gender from "$components/story/gender.svelte"
 	import copy from "$data/copy.json";
 	import version from "$utils/version.js";
@@ -12,6 +12,7 @@
 	import ExploreSection from "../components/story/explore.svelte";
 	import GameReverse from "../components/story/guessing_game_reverse.svelte";
     import { tick } from "svelte";
+	import story from "$data/story.json";
 
 	let { data } = $props();
 
@@ -47,11 +48,14 @@
 {#if passIntro}
 	<div bind:this={titleSection}>
 		<Title />
+		<Paragraphs copy={story["intro"]}></Paragraphs>
+
 	</div>	
 	<Gender startStage={0} endStage={3} introScroll={true}/>
-	<PostGender></PostGender> 
+	<Paragraphs></Paragraphs> -
 	 <StreetNew></StreetNew>
 	 <ExploreSection></ExploreSection>
 {/if} 
+
 <!-- <Minicontainer categories={["total","bakery", "pizzeria", "pub"]} hue = "red"></Minicontainer>  -->
 <!-- <Minicontainer categories={["auto_retail_service", "locksmith", "home_improvement"]} hue = "blue"></Minicontainer> -->

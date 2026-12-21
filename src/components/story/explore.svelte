@@ -3,50 +3,66 @@
     import Button from "$components/ui/Button.svelte";
     import Leaderboard from "$components/story/leaderboard.svelte";
     import { flip } from "svelte/animate";
-    
-    import {
-        scaleLinear,
-    } from "d3";
+    import Map from "$components/story/map.svelte"
+    import nameMap from "$data/category-name-map.csv";
+    import summary from "$data/name_summary.csv";
+    import SearchBar from "$components/story/searchbar.svelte";
 
-    let nameCounts = data.map(row => ({
+
+    // Get mapping of data names to illustration names
+    const dataToIllustration = Object.fromEntries(
+        nameMap.map(row => [row.data, row.illustration])
+    );
+
+    let nameCounts = summary.map(row => ({
         name: row.name,
-        count: row.total
+        count: row.count
     }));    
 
-    const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
-    const alphaMarkersToInsert = alphabet.map(val=>({
-        name: val,
-        count: val
-    }));
+    let topRelCategories = Object.fromEntries(summary.map(entry=>[entry.name, entry.top_category]))
+    let topRawCategories = Object.fromEntries(summary.map(entry=>[entry.name, entry.top_category_raw]))
 
     const isNumeric = (string) => /^[+-]?\d+(\.\d+)?$/.test(string)
-    const numericmarkers = [5000, 2500, 2000, 1500, 1000, 900, 800, 700, 600, 500, 400, 300, 200, 100]
-    const numericMarkersToInsert = numericmarkers.map(val=>({
-        name: val,
-        count: val
-    }));
-
-    let markerOpacityScale = $derived(scaleLinear()
-        .domain([0, numericmarkers[0]])    
-        .range([.6, 1]))
 
     let currentSortOrder = $state("count")
 
     let sortedNames = $derived(
         currentSortOrder==="count"
-        ? [...nameCounts, ...numericMarkersToInsert].sort((a, b) => b.count - a.count)
-        : [...nameCounts, ...alphaMarkersToInsert].sort((a, b) => a.name.localeCompare(b.name)));
+        ? [...nameCounts].sort((a, b) => b.count - a.count)
+        : [...nameCounts].sort((a, b) => a.name.localeCompare(b.name)));
 
     let selectedName = $state()
 
-    let modalElement = $state();
-    let listContainer = $state();;
+    let numStates = $state()
+    let numStores = $state()
+    let topCategory = $state()
+    let topCategoryOverrep = $state()
 
-    let modalTop = $state()
-    let modalLeft = $state()
+    $effect(() => {
+        selectedName; 
+        numStates = 0;
+        numStores = 0;
+    });
+
+    // function to get num states and stores
+    function getCountInfoFromMap(count, states) {
+        numStates = states;
+        numStores = count;
+    }
+    // function to get most common category
+    function getTopCategory(category) {
+        topCategory = category
+    }
+    // function to get most overrepresented category
+    function getOverrepresentedCatogory(category) {
+        topCategoryOverrep = category
+    }
+
+    $inspect(selectedName)
 
     /* gets x and y of name button */
     function handleSelectName(name) {
+        console.log("selecting name")
         selectedName = selectedName === name ? null : name;
     }
 
@@ -61,36 +77,37 @@
 </script>
     <div class="content-container">
         <div class="options-container">
-            <button class="count-order button" 
-                class:on={currentSortOrder=="count"}
-                onclick={() => currentSortOrder = "count"}
-                >By count</button>
-            <button class="alphabetical-order button" 
-                class:on={currentSortOrder=="alpha"}
-                onclick={() =>currentSortOrder = "alpha"}
-                >Alphabetical</button>
+            <SearchBar
+                names={sortedNames}
+                onSelect={handleSelectName}
+            />
+            <div class="sort-options">
+                <button class="count-order button" 
+                    class:on={currentSortOrder=="count"}
+                    onclick={() => currentSortOrder = "count"}
+                    >By count</button>
+                <button class="alphabetical-order button" 
+                    class:on={currentSortOrder=="alpha"}
+                    onclick={() =>currentSortOrder = "alpha"}
+                    >Alphabetical</button>
+                </div>
         </div>
 
-        <div class="name-list-container" bind:this={listContainer}>
+        <div class="name-list-container">
             {#each sortedNames as entry, i (entry.name)}
             <div class="name-item" animate:flip={{ duration: 500 }} >
-                {#if isNumeric(entry.name) && currentSortOrder == "count"}
-                    <div class="marker-container count" style:--opacity-val="{markerOpacityScale(parseInt(entry.name))}">
-                        <div class="marker">{entry.name}</div>
-                    </div>
-                {:else if (entry.name).length==1 && currentSortOrder == "alpha"}
-                <div class="marker-container alpha" style:--opacity-val="1">
-                        <div class="marker">{entry.name}</div>
-                    </div>
-                {:else}
+
+                <div class="grid-item">
+                    <img src="src/data/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
                     <button class="name-container" 
                         class:selected={entry.name===selectedName}
                         class:off={selectedName}
-                        onclick={()=>handleSelectName(entry.name, event)}
-                        >
+                        onclick={() => handleSelectName(entry.name)}                        >
                         <div class="name">{entry.name}</div>
+                        <p>{Number(entry.count).toLocaleString()} stores</p>
+
                     </button>
-                {/if}
+                </div>
             </div>
             {/each}
      
@@ -102,22 +119,25 @@
                     onclick={() => selectedName = null}
                 ></button>
                 {#key selectedName}
-                <div class="modal" bind:this={modalElement}
-                    // style:left="{modalLeft}px"
-                    // style:top="{modalTop}px"
-                >
+                <div class="modal" >
                     <button class="x" onclick={() => selectedName = null}>×</button>
                     <h2>{selectedName}</h2>
                     <div class="details-container">
-                        <div class="geo detail"></div>
+                        <div class="geo detail">
+                            <p>...appears on {numStates} stores across {numStores} states</p>
+                            <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
+                        </div>
                         <div class="top-categories detail">
-                            <!-- <img src="src/data/full/barbershop.png" alt="drawing of pizzeria">
-
-                            <Leaderboard metric="count" showValues={true} numberRows=6 name={selectedName}></Leaderboard> -->
+                            <p>...appears most commonly on...</p>
+                            <img src="src/data/full/{dataToIllustration[topRawCategories[selectedName]]??topRawCategories[selectedName]}.png" alt="drawing of storefront">
+                            <Leaderboard metric="percent" showValues={true} numberRows=5 name={selectedName} getTopValue={getTopCategory}></Leaderboard>
                         </div>
                         <div class="concentration-categories detail">
-                            <img src="src/data/full/pizza.png" alt="drawing of pizzeria">
-                            <Leaderboard metric="percent" showValues={true} numberRows=5 name={selectedName}></Leaderboard>
+                            <p>...appears more often than average on...</p>
+                            <img src="src/data/full/{dataToIllustration[topRelCategories[selectedName]]??topRelCategories[selectedName]}.png" alt="drawing of storefront">
+                            <!-- <div class="leaderboard-container"> -->
+                                <Leaderboard metric="index" showValues={true} numberRows=5 name={selectedName} getTopValue={getOverrepresentedCatogory}></Leaderboard>
+                            <!-- </div> -->
                         </div>
                     </div>
                 </div>
@@ -133,25 +153,37 @@
         padding: 2% 4%;
         /* font-family: var(--font-sans); */
         background-color: #fdfaf4;
-        font-family: "Carnaby Street Blowout";
-
+        font-family: "Carnaby Street Clean" !important;
     }
 
     .options-container {
         display: flex;
         flex-direction: row;
         gap: 2%;
-        justify-content: flex-end;
+        justify-content: space-between;
         font-size: medium;
         font-weight: 600;
         margin-bottom: 1%;
+        letter-spacing: 0.02em;
+
+    }
+
+    .sort-options {
+        display: flex;
+        flex-direction: row;
+        flex: 0 0 50%;
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 2%;
     }
 
     .button {
-        padding: .45%;
+        padding: 1%;
         border: 2px solid black;
         border-radius: 6px;
-        opacity: .5
+        opacity: .5;
+        height: 50%;
+        font-size: large
     }
 
     .button.on {
@@ -160,20 +192,49 @@
 
     .name-list-container {
         font-size: 1.7rem;
-        display: flex;
-        flex-direction: row;
+        display: grid;
+        /* flex-direction: row; */
         flex-wrap: wrap;
-        justify-content: space-between;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        /* justify-content: space-between; */
         text-transform: capitalize;
         position: relative;
-        gap: .75%;
+        gap: 2%;
+        row-gap: 0;
     }
 
-    .name-container {
-        padding: 1% 5%;
-        opacity: .5;
-        color: rgba(0, 0, 0, 0.395);
+    .grid-item {
+        /* width: 10svw;
+        height: 10svw; */
+        /* border: 1px solid blue; */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 5%;
+
     }
+    .name-container {
+        margin-top: -6%;
+        opacity: .9;
+        color: black;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        text-align: center;
+        /* font-family: var(--font-sans); */
+        font-size: x-large;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+    .name-container p {
+        margin: 0;
+        font-size: large;
+        font-weight: 600;
+        opacity: .3;
+        color: black;
+    }
+    
 
     .name-container:hover,
     .name-container.selected {
@@ -195,22 +256,26 @@
 
     .marker-container {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        color: rgb(0, 113, 189);
-        opacity: var(--opacity-val);
-        border-radius: 3px;
+        color: black;
+        font-family: var(--font-sans);
         font-weight: 600;
-        padding: .1% .6%;
-        text-decoration: underline;
+        padding: 10%;
+        margin: auto;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
 
     }
 
-    .marker-container.alpha {
-        color: rgb(232, 121, 46);
-    }
     .marker {
-        font-size: large;
-        border-radius: 3px; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: x-large;
+        height: 100%;
+        width: 100%;
     }
 
     .modal {
@@ -219,8 +284,8 @@
         background-color: #fdfaf4;
         border: 4px solid black;
         border-radius: 3px;
-        width: 80%;
-        height: 88svh;
+        width: 85%;
+        height: 84svh;
         padding: 1%;
         box-sizing: border-box;
         animation: fade-in 300ms ease-in-out;
@@ -273,21 +338,35 @@
         min-height: 0;
         box-sizing: border-box;
         background-color: white;
-        padding: 2% 8%;
+        padding: 2% 4%;
         overflow-y: auto;
         border: 1.5px solid black;
     }
 
+    .geo {
+        flex: 0 0 40%;
+    }
     .top-categories,
     .concentration-categories {
         display: flex;
         flex-direction: column;
+        height: 100%;
+        min-height: 0;
         gap: 3%;
         /* padding: 18%; */
         box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .leaderboard-container {
+        flex: 0 0 55%;
+        min-height: 0;
+        min-width: 95%;
+        margin: auto;
     }
 
     .detail img {
+        flex: 0 0 45%;
         height: 45%;
         width: auto;
         object-fit: contain;
@@ -295,11 +374,18 @@
         margin-top: -7%;
     }
 
+    .details-container p {
+        font-size: medium;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        text-align: center;
+        text-transform: none;
+    }
     /* intermediate with horiz scroll */
     @media (max-width: 1000px) {
         .modal {
             width: 94%;
-            height: 94svh;
+            height: 90svh;
             padding: 3%;
         }
 
@@ -334,7 +420,7 @@
 
         .modal .details-container {
             grid-template-columns: 1fr;
-            grid-template-rows: repeat(3, minmax(250px, auto));
+            grid-template-rows: repeat(3, minmax(100px, auto));
             gap: 3%;
             overflow-y: auto;
             overflow-x: hidden;
