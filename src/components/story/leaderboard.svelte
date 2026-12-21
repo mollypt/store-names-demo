@@ -2,6 +2,7 @@
 <script>
     import count from "$data/name_counts_by_industry.csv";
     import percents from "$data/_name_distributions.csv";
+    import indices from "$data/name_overrepresentation.csv";
     import { scaleLinear } from "d3";
     import nameMap from "$data/category-name-map.csv";
 
@@ -9,10 +10,12 @@
 
     let containerWidth = $state(0);
     let entriesHeight = $state(0);
+    let barWidth = $state(0);
 
     const color = {
         count: "#96d2ff",
-        percent: "#f57542"
+        percent: "#f57542",
+        index: "#83cc89"
     };
 
     // Map data names to illustration names
@@ -23,7 +26,7 @@
     let listEntries = $state([]);
 
     $effect(() => {
-        let data = metric === "percent" ? percents : count;
+        let data = metric === "percent" ? percents : (metric==="count" ? count : indices);
 
         if (category) {
             let dataCategory = illustrationToData[category] ?? category;
@@ -58,20 +61,18 @@
         }
     });
 
-    // Measure the actual available height for the entries
+    // Available height per row
     let rowHeight = $derived(
         entriesHeight / Math.max(listEntries.length, 1)
     );
-
-    // Bar height is proportional to available row height
+    // Preserve existing bar height
     let barHeight = $derived(rowHeight * 0.87);
 
-    // Typography follows bar height, with sensible limits
+    // Font size follows row height, with a maximum for very large screens.
+    // No width-based reduction: long labels are truncated instead.
     let fontSize = $derived(
-        Math.max(10, Math.min(30, barHeight * 0.55, containerWidth * 0.08))
+        Math.max(1, Math.min(34, rowHeight * 0.55))
     );
-
-    let barWidth = $state(0);
 
     const maxValue = $derived(
         listEntries.reduce(
@@ -81,29 +82,22 @@
     );
 
     let xScale = $derived(
-        scaleLinear()
-            .domain([0, maxValue || 1])
-            .range([0, barWidth])
-    );
+        scaleLinear().domain([0, maxValue || 1]).range([0, barWidth]));
 </script>
 
 <div class="column-container" bind:clientWidth={containerWidth}>
-    <div class="heading">
-        <p class="rank">Rank</p>
+    <div
+        class="heading"
+        style:font-size="{fontSize * 0.55}px"
+    >
+        <!-- <p class="rank">Rank</p> -->
         <p class="name">Name</p>
-        <p class="metric">{metric === "percent" ? "%" : metric}</p>
+        <p class="metric">{metric === "percent" ? "Pct %" : (metric==="index" ? "Avg x" : "Count")} </p>
     </div>
 
     <div class="entries-container" bind:clientHeight={entriesHeight}>
         {#each listEntries as entry, i (entry.label)}
-            <div class="entry">
-                <div
-                    class="entry-rank"
-                    class:visible={i === 0 || showValues}
-                >
-                    {i + 1}
-                </div>
-
+            <div class="entry" class:hidden={entry.value < 0}>
                 <div
                     class="entry-bar-outline"
                     bind:clientWidth={barWidth}
@@ -126,11 +120,12 @@
 
                 <div
                     class="entry-value"
-                    class:visible={i === 0 || showValues}
+                    class:visible={(i === 0 || showValues)}
+                    style:font-size="{fontSize * 0.65}px"
                 >
-                    {metric === "count"
-                        ? parseInt(entry.value).toLocaleString()
-                        : (entry.value * 100).toFixed(1)}
+                    {metric === "percent"
+                        ? (entry.value * 100).toFixed(1) 
+                        : (metric === "index"?  Number(entry.value).toFixed(1) : parseInt(entry.value).toLocaleString())}
                 </div>
             </div>
         {/each}
@@ -161,13 +156,9 @@
         width: 100%;
         padding-bottom: .2%;
         text-transform: capitalize;
-        font-size: .75rem;
-        /* gap: 6%; */
-        /* justify-content: center; */
         opacity: .5;
         margin-bottom: 2px;
-        justify-content: space-between;
-
+        justify-content: center;
     }
 
     .heading p {
@@ -176,16 +167,18 @@
     }
 
     .heading p.name {
-        flex: 0 0 65%;
-        width: 65%;
+        flex: 0 0 75%;
+        width: 75%;
     }
 
     .heading p.metric {
-        flex: 0 0 15%;
-        width: 15%;
+        flex: 0 0 20%;
+        width: 20%;
         text-align: right;
         overflow: visible;
         min-width: max-content;
+        text-transform: none;
+
     }
 
     .heading p.rank {
@@ -212,12 +205,14 @@
         flex: 1 1 0;
         min-height: 0;
         width: 100%;
-        /* gap: 6%; */
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
         box-sizing: border-box;
         overflow: hidden;
+    }
 
+    .entry.hidden {
+        opacity: 0;
     }
 
     .entry .entry-rank {
@@ -225,7 +220,6 @@
         width: 12%;
         text-align: right;
         opacity: 0;
-        font-size: small;
     }
 
     .entry .entry-rank.visible {
@@ -233,8 +227,9 @@
     }
 
     .entry .entry-bar-outline {
-        flex: 0 0 65%;
-        width: 65%;
+        flex: 0 0 75%;
+        width: 75%;
+        min-width: 0;
         border: 2.75px solid rgb(0, 0, 0);
         opacity: 1;
         box-sizing: border-box;
@@ -272,14 +267,19 @@
         font-family: "Carnaby Street Blowout";
         letter-spacing: 0.04em;
         line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .entry .entry-value {
-        flex: 0 0 15%;
-        width: 15%;
+        flex: 0 0 20%;
+        width: 20%;
         text-align: right;
         opacity: 0;
-        font-size: small;
         min-width: max-content;
     }
 
@@ -288,16 +288,10 @@
     }
 
     @media (max-width: 600px) {
-        .heading,
-        .entry .entry-value,
-        .entry .entry-rank {
-            font-size: .6rem;
-        }
         .entry .entry-bar-outline {
             flex: 0 0 55%;
             width: 50%;
             border: 2px solid rgb(0, 0, 0);
-
         }
 
         .heading p.name {
