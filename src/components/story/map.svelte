@@ -18,24 +18,19 @@
         // console.log("Selected name:", name);
 
         const index = new Map();
-
         for (const c of coordinates) {
             const key = c.first_name?.trim().toLowerCase();
             if (!key) continue;
-
             if (!index.has(key)) index.set(key, []);
             index.get(key).push(c);
         }
-
         coordinatesByName = index;
         isLoaded = true;
 
         console.log("Names indexed:", index.size);
     });
 
-    let name_coords = $derived(
-        coordinatesByName.get(name?.toLowerCase()) ?? []
-    );
+    let name_coords = $derived(coordinatesByName.get(name?.toLowerCase()) ?? []);
 
     const projection = geoAlbersUsa()
         .scale(1300)
@@ -46,29 +41,21 @@
             .map(p => {
                 const lon = Number(p.longitude);
                 const lat = Number(p.latitude);
-
                 if (!Number.isFinite(lon) || !Number.isFinite(lat)) {
                     return null;
                 }
-
                 return projection([lon, lat]);
-            })
-            .filter(p => p !== null)
+            }).filter(p => p !== null)
     );
 
     let numStates = $derived(
-        new Set(
-            name_coords
-                .map(c => c.region)
-                .filter(r => r !== "dc")
-        ).size
-    );
+        new Set(name_coords.map(c => c.region).filter(r => r !== "dc")).size);
 
     let numStores = $derived(name_coords.length);
 
     $effect(() => {
         if (!isLoaded) return;
-        onNewMap?.(numStates, numStores);
+        onNewMap?.(numStores, numStates);
     });
 
 
@@ -86,7 +73,7 @@
             <circle
                 cx={point[0]}
                 cy={point[1]}
-                r="5"
+                r="{numStores > 1000 ? 2.8 : 5}"
                 fill="#0098d3"
                 fill-opacity="0.4"
                 stroke="#0098d3"
@@ -113,7 +100,6 @@
     circle {
         fill: #0098d3;
         fill-opacity: .4;
-        r: 5;
         stroke: #0098d3;
         stroke-opacity: .8;
         stroke-width: 1;

@@ -36,13 +36,13 @@
         let stepCopy = c;
         nameSpans[i].forEach(n=>{
             if (!n) return;
-            stepCopy = stepCopy.replace(n, 
-            `<span class="name-span-street" style="background-color: ${bgColor}">${n}</span>`)
+            stepCopy = stepCopy.replace(n.trim(), 
+            `<span class="name-span-street" style="background-color: ${bgColor}">${n.trim()}</span>`)
         })
         categorySpans[i].forEach(n=>{
             if (!n) return;
-            stepCopy = stepCopy.replace(n, 
-            `<b>${n}</b>`)
+            stepCopy = stepCopy.replace(n.trim(), 
+            `<b>${n.trim()}</b>`)
         })
         return stepCopy
     }))

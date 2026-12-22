@@ -119,7 +119,7 @@
                     <h2>{selectedName}</h2>
                     <div class="details-container">
                         <div class="geo detail">
-                            <p>...appears on {numStates} stores across {numStores} states</p>
+                            <p>...appears on {Number(numStores).toLocaleString()} stores across {Number(numStates).toLocaleString()} states</p>
                             <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
                         </div>
                         <div class="top-categories detail">
