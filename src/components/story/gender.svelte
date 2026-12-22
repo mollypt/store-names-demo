@@ -33,6 +33,7 @@
 	})
 	const arrangementArr = copy.map(entry=>entry["showGrid"])
 	const exploreMode = copy.map(entry=>entry["hover"])
+	const lastStep = $derived(copyArr.length-1)
 
 	// Dimensions
 	let plotWidth = $state(0);
@@ -384,8 +385,7 @@ const dataNamesToIllustrationNames = {
 <div class="outer-container">
 	<div class="sticky-container">
 		<div id="beeswarm" class="chart-container">
-			<div
-				class="plot-area"
+			<div class="plot-area"
 				bind:clientWidth={plotWidth}
 				bind:clientHeight={plotHeight}
 			>
@@ -396,12 +396,14 @@ const dataNamesToIllustrationNames = {
 						opacity={arrangementArr[activeStep] ? 0 : 1} // show if not grid
 					></g>
 				</svg>
-				<div
-					class="axis-labels"
+				<div class="axis-labels"
 					style:opacity={arrangementArr[activeStep] ? 0 : 1} // show if not grid
 				>
 					<div class="male">More male</div>
 					<div class="female">More female</div>
+				</div>
+				<div class="hover-note"
+					class:visible={lastStep===activeStep && !hoveredCategory}> Hover on a storefront to see the category's gender breakdown
 				</div>
 
 				<div class="storefronts-overlay">
@@ -436,11 +438,13 @@ const dataNamesToIllustrationNames = {
 					</svg>
 
 					{#each storePositions as point, i}
-						<div
-							class="store"
+						<div class="store"
 							class:beeswarm={!arrangementArr[activeStep]}
 							// class:hover-option={exploreMode[activeStep]}
-							onmouseenter={() => hoveredCategory = point.category}
+							onmouseenter={() => { 
+								// only allow hovering at the end
+								if (lastStep==activeStep) hoveredCategory = point.category}
+							}
 							onmouseleave={() => hoveredCategory = undefined }
 							role="img"
     						aria-label="Storefront illustration"
@@ -484,11 +488,13 @@ const dataNamesToIllustrationNames = {
 	.outer-container {
 		position: relative;
 		width: 100svw;
+		background-color: green;
 	}
 
 	.sticky-container {
 		background-color: #fdfaf4;
 		width: 100%;
+		height: 100vh;
 		height: 100svh;
 		position: sticky !important;
 		top: 0;
@@ -583,6 +589,26 @@ const dataNamesToIllustrationNames = {
 	}
 
 	/* ------ Axis and annotations ------ */
+
+	.hover-note {
+		position: absolute;
+		font-weight: 500;
+		font-family: var(--font-sans);
+		top: 5;
+		left: 50%;
+		transform: translate(-50%, 0);
+		opacity: 0;
+		font-size: medium;
+		border: 1.5px solid black;
+		border-radius: 4px;
+		padding: .5%;
+		/* background-color: rgb(230, 253, 242); */
+	}
+
+	.hover-note.visible {
+		opacity: 1;
+	}
+
 	.axis-labels {
 		position: absolute;
 		left: 0;
@@ -682,9 +708,14 @@ const dataNamesToIllustrationNames = {
 		justify-content: flex-end;
 	}
 
+
 	.scrolly-outer.center-right {
-		margin-left: 15%;
+		margin-left: 0;
 		justify-content: center;
+	}
+
+	.scrolly-outer.center-right .step {
+		transform: translateX(45%);
 	}
 
 	.scrolly-outer.left {
