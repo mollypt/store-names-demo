@@ -22,8 +22,6 @@
     let topRelCategories = Object.fromEntries(summary.map(entry=>[entry.name, entry.top_category]))
     let topRawCategories = Object.fromEntries(summary.map(entry=>[entry.name, entry.top_category_raw]))
 
-    const isNumeric = (string) => /^[+-]?\d+(\.\d+)?$/.test(string)
-
     let currentSortOrder = $state("count")
 
     let sortedNames = $derived(
@@ -44,16 +42,13 @@
         numStores = 0;
     });
 
-    // function to get num states and stores
     function getCountInfoFromMap(count, states) {
         numStates = states;
         numStores = count;
     }
-    // function to get most common category
     function getTopCategory(category) {
         topCategory = category
     }
-    // function to get most overrepresented category
     function getOverrepresentedCatogory(category) {
         topCategoryOverrep = category
     }
@@ -97,17 +92,17 @@
             {#each sortedNames as entry, i (entry.name)}
             <div class="name-item" animate:flip={{ duration: 500 }} >
 
-                <div class="grid-item">
+                <button class="grid-item" onclick={() => handleSelectName(entry.name)} >
                     <img src="src/data/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
-                    <button class="name-container" 
+                    <div class="name-container" 
                         class:selected={entry.name===selectedName}
-                        class:off={selectedName}
-                        onclick={() => handleSelectName(entry.name)}                        >
+                        class:off={selectedName}>
+                
                         <div class="name">{entry.name}</div>
                         <p>{Number(entry.count).toLocaleString()} stores</p>
-
-                    </button>
-                </div>
+                        
+                    </div>
+                </button>
             </div>
             {/each}
      
@@ -212,7 +207,11 @@
         justify-content: center;
         align-items: center;
         padding: 5%;
+    }
 
+    .grid-item:hover {
+        background-color: #eeebe5;
+        cursor: pointer;
     }
     .name-container {
         margin-top: -6%;
@@ -222,11 +221,11 @@
         margin-right: auto;
         width: 100%;
         text-align: center;
-        /* font-family: var(--font-sans); */
         font-size: x-large;
         font-weight: 600;
         letter-spacing: 0.02em;
     }
+
     .name-container p {
         margin: 0;
         font-size: large;
@@ -236,46 +235,10 @@
     }
     
 
-    .name-container:hover,
-    .name-container.selected {
-        outline: 3px solid black;
-        background-color: rgb(255, 98, 77);
-        opacity: 1;
-        color: white;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-
     button {
-        all: unset; /* Strip default button borders, background, padding */
+        all: unset; /* remove default button borders, background, padding, etc */
         cursor: pointer;
-        display: block; /* Restore block layout if replacing div */
-    }
-
-
-    .marker-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        color: black;
-        font-family: var(--font-sans);
-        font-weight: 600;
-        padding: 10%;
-        margin: auto;
-        justify-content: center;
-        height: 100%;
-        width: 100%;
-
-    }
-
-    .marker {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: x-large;
-        height: 100%;
-        width: 100%;
+        display: block;
     }
 
     .modal {
