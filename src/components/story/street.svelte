@@ -7,7 +7,7 @@
     // Scrolly
 	let value = $state(undefined);
 	let activeStep = $state(0)
-	
+
 	$effect(()=>{ // Avoid undefined at scroll end 
 		if (value !== undefined) {
 			activeStep = value;
@@ -23,13 +23,30 @@
     );
 
 
+
     const streetOrder = order.map(entry=>entry.category)
     const visitOrder = script.map(entry=>entry.categoryToVisit.split(","))
     const metricOrder = script.map(entry=>entry.metric)
-    const copyArr = script.map(entry=>entry.narration)
+    let currentMetric = $derived(metricOrder[activeStep])
+    let bgColor = $derived(currentMetric==="count" ? "#96d2ff" : "#f57542")
+    const copyArrRaw = script.map(entry=>entry.narration)
+    const nameSpans = script.map(entry=>entry.nameSpan.split(","))
+    const categorySpans = script.map(entry=>entry.categorySpan.split(","))
+    const copyArr = $derived(copyArrRaw.map((c, i)=> {
+        let stepCopy = c;
+        nameSpans[i].forEach(n=>{
+            if (!n) return;
+            stepCopy = stepCopy.replace(n, 
+            `<span class="name-span-street" style="background-color: ${bgColor}">${n}</span>`)
+        })
+        categorySpans[i].forEach(n=>{
+            if (!n) return;
+            stepCopy = stepCopy.replace(n, 
+            `<b>${n}</b>`)
+        })
+        return stepCopy
+    }))
 
-    $inspect('VISIT ORDER: ', visitOrder)
-    $inspect('STREET ORDER: ', streetOrder)
     let viewport;
     let viewportWidth = $state(0);
     let storeInfo = $state([]);
@@ -40,6 +57,7 @@
             return streetOrder.indexOf(v)}
         )
     );
+
 
     // Calculate offset to current store 
     function center() {
@@ -58,7 +76,7 @@
         }
     }
  
-    // Update offset when active step changes
+    // Update offset for current step
     $effect(() => {
         if (!viewportWidth || !storeInfo[activeStoreIndex[0]]) return;
 
@@ -219,7 +237,7 @@
 }
 
 .leaderboard-container {
-    width: 75%;
+    width: 60%;
     margin: auto;
     height: 100%;
     /* border: 1px solid black; */
@@ -228,20 +246,65 @@
 .narration-container {
     background-color: white;
     border: 2px solid black;
-    width: 22.5%;
+    /* width: 22.5%; */
     position: absolute;
     border-radius: 5px;
     top: 50%;
     left: 3%;
     padding: 1%;
     z-index: 200;
-    font-size: large;
+    width: min(22.5%, 450px);
+    font-size: clamp(16px, 1.1vw, 22px);
+    line-height: 1.5;
 }
 
 .mobile-narration {
     display: none;
 }
 
+:global(.name-span-street) {
+    outline: 2px solid black;
+    font-family: "Carnaby Street Blowout";
+    padding: 1%;
+    border-radius: 3px;
+    text-transform: uppercase;
+    margin-right: 1%;
+    margin-left: 1%;
+
+    background-color: antiquewhite;
+    font-size: clamp(17px, 1.2vw, 23px);
+
+}
+
+
+@media (max-width: 1000px) {
+    .narration-container {
+        display: none;
+    }
+
+    .step {
+        position: relative;
+        height: 100svh;
+        box-sizing: content-box;
+    }
+
+    .mobile-narration {
+        display: block;
+        position: absolute;
+        top: 50svh;
+        left: 5%;
+        /* transform: translate(-50%, 0%); */
+        background: white;
+        border: 2px solid black;
+        border-radius: 2px;
+        padding: 3%;
+        width: 28%;
+        margin: 0 auto;
+        opacity: 1;
+        text-align: left;
+        transition: opacity 300ms ease;
+    }
+}
 /* switch to vertical scroll narration on mobile */
 @media (max-width: 600px) {
     .narration-container {
@@ -250,7 +313,7 @@
 
     .step {
         position: relative;
-        height: 90svh;
+        height: 95svh;
         box-sizing: content-box;
     }
 
