@@ -22,7 +22,7 @@
 		margin: 0;
 		width: 100%;
 		max-width: 100%;
-		font-family: "Carnaby Street Clean";
+		font-family: "Carnaby Street Clean", sans-serif;
 		color: #437243;
 		padding: 1%;
 		box-sizing: border-box;

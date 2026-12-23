@@ -151,7 +151,7 @@
         padding: 2% 4%;
         /* font-family: var(--font-sans); */
         background-color: #fdfaf4;
-        font-family: "Carnaby Street Clean" !important;
+        font-family: "Carnaby Street Clean", sans-serif !important;
     }
 
     .options-container {
