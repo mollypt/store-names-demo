@@ -27,7 +27,7 @@
 
 @font-face {
 	font-family: "Carnaby Street Clean";
-	src: url("the-pudding/website/blob/main/static/assets/fonts/carnaby-street/CarnabyStreet-Clean.woff2") format("woff2");
+    src: url("/store-names-demo/fonts/CarnabyStreet-Clean.otf") format("opentype");
 	font-style: normal;
 	font-stretch: normal;
 	font-display: swap;
