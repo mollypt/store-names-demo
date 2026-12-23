@@ -488,7 +488,6 @@ const dataNamesToIllustrationNames = {
 	.outer-container {
 		position: relative;
 		width: 100svw;
-		background-color: green;
 	}
 
 	.sticky-container {
@@ -602,6 +601,7 @@ const dataNamesToIllustrationNames = {
 		border: 1.5px solid black;
 		border-radius: 4px;
 		padding: .5%;
+		text-align: center;
 		/* background-color: rgb(230, 253, 242); */
 	}
 

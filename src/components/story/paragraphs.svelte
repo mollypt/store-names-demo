@@ -21,7 +21,7 @@
 		display: flex;
 		flex-direction: column;
 		/* padding: 8%; */
-		padding-bottom: 6%;
+		padding-bottom: 3%;
 		padding-top: 2%;
 	}
 

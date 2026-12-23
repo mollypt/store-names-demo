@@ -21,7 +21,7 @@
 
 	h1 {
 		font-size: 4rem;
-		font-weight: 600;
+		font-weight: 400;
 		margin: auto;
 		width: max-content;
 		font-family: var(--font-sans);
@@ -29,6 +29,7 @@
 		font-family: "Carnaby Street Clean";
 		padding: 1%;
 		border-radius: 6px;
+		letter-spacing: .04rem;
 		/* border: 4px solid rgb(253, 163, 73); */
 
 	}

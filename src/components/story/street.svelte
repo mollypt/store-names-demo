@@ -4,6 +4,7 @@
     import script from "$data/street-copy.csv";
     import Leaderboard from "$components/story/leaderboard.svelte";
     import nameMap from "$data/category-name-map.csv";
+    import { tick } from "svelte";
     // Scrolly
 	let value = $state(undefined);
 	let activeStep = $state(0)
@@ -76,12 +77,16 @@
         }
     }
  
-    // Update offset for current step
+    // Update offset current step
     $effect(() => {
         if (!viewportWidth || !storeInfo[activeStoreIndex[0]]) return;
 
-        center();
-});
+        tick().then(() => {
+            requestAnimationFrame(() => {
+                center();
+            });
+        });
+    });
 
 </script>
 <div class="outer-container">
@@ -99,6 +104,7 @@
                             alt="storefront"
                             class:on={visitOrder[activeStep].includes(category)}
                             bind:this={storeInfo[i]}
+                            onload={() => center()}
                             />
                         </div>
                         {#if visitOrder[activeStep].includes(category)}
@@ -255,7 +261,7 @@
     z-index: 200;
     width: min(22.5%, 450px);
     font-size: clamp(16px, 1.1vw, 22px);
-    line-height: 1.5;
+    line-height: 1.75;
 }
 
 .mobile-narration {

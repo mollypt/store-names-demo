@@ -13,6 +13,7 @@
 	import GameReverse from "../components/story/guessing_game_reverse.svelte";
     import { tick } from "svelte";
 	import story from "$data/story.json";
+	import story2 from "$data/story-new.json";
 
 	let { data } = $props();
 
@@ -49,10 +50,9 @@
 	<div bind:this={titleSection}>
 		<Title />
 		<Paragraphs copy={story["intro"]}></Paragraphs>
-
 	</div>	
 	<Gender startStage={0} endStage={3} introScroll={true}/>
-	<Paragraphs></Paragraphs> -
+	<Paragraphs copy={story2["gender-analysis"]}></Paragraphs> -
 	 <StreetNew></StreetNew>
 	 <ExploreSection></ExploreSection>
 {/if} 
