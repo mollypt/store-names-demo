@@ -93,7 +93,7 @@
             <div class="name-item" animate:flip={{ duration: 500 }} >
 
                 <button class="grid-item" onclick={() => handleSelectName(entry.name)} >
-                    <img src="src/data/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
+                    <img src="/img/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
                     <div class="name-container" 
                         class:selected={entry.name===selectedName}
                         class:off={selectedName}>
@@ -120,16 +120,18 @@
                     <div class="details-container">
                         <div class="geo detail">
                             <p>...appears on {Number(numStores).toLocaleString()} stores across {Number(numStates).toLocaleString()} states</p>
-                            <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
+                            <div class="map-container">
+                                <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
+                            </div>
                         </div>
                         <div class="top-categories detail">
                             <p>...appears most commonly on...</p>
-                            <img src="src/data/full/{dataToIllustration[topRawCategories[selectedName]]??topRawCategories[selectedName]}.png" alt="drawing of storefront">
+                            <img src="/img/full/{dataToIllustration[topRawCategories[selectedName]]??topRawCategories[selectedName]}.png" alt="drawing of storefront">
                             <Leaderboard metric="percent" showValues={true} numberRows=5 name={selectedName} getTopValue={getTopCategory}></Leaderboard>
                         </div>
                         <div class="concentration-categories detail">
                             <p>...appears more often than average on...</p>
-                            <img src="src/data/full/{dataToIllustration[topRelCategories[selectedName]]??topRelCategories[selectedName]}.png" alt="drawing of storefront">
+                            <img src="/img/full/{dataToIllustration[topRelCategories[selectedName]]??topRelCategories[selectedName]}.png" alt="drawing of storefront">
                             <!-- <div class="leaderboard-container"> -->
                                 <Leaderboard metric="index" showValues={true} numberRows=5 name={selectedName} getTopValue={getOverrepresentedCatogory}></Leaderboard>
                             <!-- </div> -->
@@ -306,9 +308,11 @@
         border: 1.5px solid black;
     }
 
-    .geo {
+    /* .geo {
         flex: 0 0 40%;
-    }
+
+    } */
+    .geo,
     .top-categories,
     .concentration-categories {
         display: flex;
@@ -321,6 +325,23 @@
         justify-content: center;
     }
 
+
+    .map-container {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 0;
+        transform: translateY(-30px);
+    }
+
+    .map-container :global(svg) {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        max-height: 100%;
+    }
     .leaderboard-container {
         flex: 0 0 55%;
         min-height: 0;
@@ -334,15 +355,17 @@
         width: auto;
         object-fit: contain;
         margin-bottom: -8%;
-        margin-top: -7%;
+        margin-top: -9%;
     }
 
-    .details-container p {
+    .details-container .detail p {
         font-size: medium;
         font-family: var(--font-sans);
         font-weight: 600;
         text-align: center;
         text-transform: none;
+        flex: 0 0 6%;
+        height: 6%;
     }
     /* intermediate with horiz scroll */
     @media (max-width: 1000px) {
@@ -373,7 +396,7 @@
     }
 
     /* ~ mobile: vertical scroll through modal */
-
+/* 
     @media (max-width: 600px) {
         .modal {
             width: 94%;
@@ -405,6 +428,6 @@
         inset: 0;
         z-index: 49;
         background: rgba(255, 255, 255, 0.682);
-    }
+    } */
 
 </style>

@@ -5,6 +5,7 @@
     import indices from "$data/name_overrepresentation.csv";
     import { scaleLinear } from "d3";
     import nameMap from "$data/category-name-map.csv";
+    import displayNames from "$data/display-name-map.csv";
 
     let { category = null, metric, showValues, numberRows, name = null } = $props();
 
@@ -21,6 +22,10 @@
     // Map data names to illustration names
     const illustrationToData = Object.fromEntries(
         nameMap.map(row => [row.illustration, row.data])
+    );
+
+    const dataToDisplay = Object.fromEntries(
+        displayNames.map(row => [row.data, row.display])
     );
 
     let listEntries = $state([]);
@@ -114,7 +119,7 @@
                         class="entry-name"
                         style:font-size="{fontSize}px"
                     >
-                        {entry.label}
+                        {dataToDisplay[entry.label]?.replaceAll("_", " ") ?? entry.label.replaceAll("_", " ")}
                     </div>
                 </div>
 

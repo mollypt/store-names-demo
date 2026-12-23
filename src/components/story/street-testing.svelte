@@ -180,7 +180,7 @@
 			{#each storesInOrder as store, i}
 			<div class="store-slot" class:blur={!script[(value??0)]["highlight"].includes(store)}>
 				<div class="building-container">
-					<img class="building" id={store} src="src/data/storefronts_merged/{dataNamesToIllustrationNames[store]}.png" alt="storefront">
+					<img class="building" id={store} src="/img/storefronts_merged/{dataNamesToIllustrationNames[store]}.png" alt="storefront">
 				</div>
 				{#if (script[(value??0)]["highlight"].includes(store))}
 					<Mini category={store} metric={script[(value??0)]["metric"]} />

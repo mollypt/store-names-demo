@@ -100,7 +100,7 @@
                         <div class="store-img-container">
                         <img
                             class="store-img"
-                            src="src/data/full/{dataToIllustration[category] ?? category}.png"
+                            src="/img/full/{dataToIllustration[category] ?? category}.png"
                             alt="storefront"
                             class:on={visitOrder[activeStep].includes(category)}
                             bind:this={storeInfo[i]}

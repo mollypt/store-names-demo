@@ -45,8 +45,8 @@
 	}
 </script>
 <Meta {title} {description} {url} {preloadFont} {keywords} />
-<GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse>
-{#if passIntro}
+<!-- <GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse> -->
+<!-- {#if passIntro} -->
 	<div bind:this={titleSection}>
 		<Title />
 		<Paragraphs copy={story["intro"]}></Paragraphs>
@@ -55,7 +55,7 @@
 	<Paragraphs copy={story2["gender-analysis"]}></Paragraphs> -
 	 <StreetNew></StreetNew>
 	 <ExploreSection></ExploreSection>
-{/if} 
+<!-- {/if}  -->
 
 <!-- <Minicontainer categories={["total","bakery", "pizzeria", "pub"]} hue = "red"></Minicontainer>  -->
 <!-- <Minicontainer categories={["auto_retail_service", "locksmith", "home_improvement"]} hue = "blue"></Minicontainer> -->

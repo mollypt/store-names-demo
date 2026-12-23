@@ -25,7 +25,7 @@
 		margin: auto;
 		width: max-content;
 		font-family: var(--font-sans);
-		color: #000000;
+		color: #437243;
 		font-family: "Carnaby Street Clean";
 		padding: 1%;
 		border-radius: 6px;

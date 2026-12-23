@@ -12,6 +12,7 @@
 		selectAll,
 		axisBottom,
 	} from "d3";
+    import displayNames from "$data/display-name-map.csv";
 
 	// Scrolly
 	let value = $state(undefined);
@@ -22,6 +23,11 @@
 			activeStep = value;
 		}
 	});
+
+	const dataToDisplay = Object.fromEntries(
+        displayNames.map(row => [row.data, row.display])
+    );
+
 
 	/* Parse narration csv */
 	const copyArr = copy.map(entry=>entry["copy"])
@@ -322,18 +328,18 @@ const highlightY = $derived.by(() => {
 	return positions;
 });
 
-const displayNames = {
-	"child_care": "Child care",
-	"butcher_deli": "Deli",
-	"ice_cream_candy": "Ice cream shop",
-	"books": "Bookstore",
-	"liquor_smoke": "Liquor store",
-	"bike": "Bike shop",
-	"pet": "Pet shop",
-	"auto_retail_service": "Mechanic",
-	"antique and vintage": "Antique & Vintage",
-	"furniture_and_home": "Furniture & Home"
-}
+// const displayNames = {
+// 	"child_care": "Child care",
+// 	"butcher_deli": "Deli",
+// 	"ice_cream_candy": "Ice cream shop",
+// 	"books": "Bookstore",
+// 	"liquor_smoke": "Liquor store",
+// 	"bike": "Bike shop",
+// 	"pet": "Pet shop",
+// 	"auto_retail_service": "Mechanic",
+// 	"antique and vintage": "Antique & Vintage",
+// 	"furniture_and_home": "Furniture & Home"
+// }
 
 const dataNamesToIllustrationNames = {
 	"bowling and arcade": "pizza",
@@ -415,7 +421,7 @@ const dataNamesToIllustrationNames = {
 								style="left: {point.x}px; top: {margin.top*1.25}px;"
 							>	
 								<p class="category">
-									{@html (displayNames[point.category] ?? point.category).replaceAll("_", "<br>")}
+									{@html (dataToDisplay[point.category] ?? point.category).replaceAll("_", "<br>")}
 								</p>		
 								<p class="value">{(Number(100-point.pct_female)).toFixed(1)} / {(Number(point.pct_female)).toFixed(1)}</p>
 							</div>
@@ -459,7 +465,7 @@ const dataNamesToIllustrationNames = {
 						>
 							<img
 								class="building"
-								src="src/data/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
+								src="/img/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
 								alt="storefront"
 							/>
 						</div>
@@ -598,7 +604,8 @@ const dataNamesToIllustrationNames = {
 		transform: translate(-50%, 0);
 		opacity: 0;
 		font-size: medium;
-		border: 1.5px solid black;
+		/* border: 1.5px solid black; */
+		text-decoration: underline;
 		border-radius: 4px;
 		padding: .5%;
 		text-align: center;

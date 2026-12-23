@@ -128,12 +128,12 @@
                                     <!-- blank storefront -->
                                     <img
                                         class="blank"
-                                        src="src/data/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png"
+                                        src="/img/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png"
                                         alt="Storefront"
                                     />
                                     <img
                                         class="full"
-                                        src="src/data/guessing-game/{dataToIllustration[store]}-fill-{i+1}.png"
+                                        src="/img/guessing-game/{dataToIllustration[store]}-fill-{i+1}.png"
                                         alt="Storefront"
                                         onclick={() => {
                                             if (isActive) chooseAnswer(i);
@@ -144,7 +144,7 @@
                                     <!-- Revealed storefront -->
                                     <img
                                         class={isCorrect ? "full revealed" : "reveal"}
-                                        src="src/data/guessing-game/{dataToIllustration[store]}-{isCorrect ? "fill" : "reveal"}-{i+1}.png"
+                                        src="/img/guessing-game/{dataToIllustration[store]}-{isCorrect ? "fill" : "reveal"}-{i+1}.png"
                                         alt="Storefront"
                                     />
                                 {/if}
