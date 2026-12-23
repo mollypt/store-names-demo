@@ -5,6 +5,8 @@
     import Leaderboard from "$components/story/leaderboard.svelte";
     import nameMap from "$data/category-name-map.csv";
     import { tick } from "svelte";
+    import { base } from "$app/paths";
+
     // Scrolly
 	let value = $state(undefined);
 	let activeStep = $state(0)
@@ -100,7 +102,7 @@
                         <div class="store-img-container">
                         <img
                             class="store-img"
-                            src="/img/full/{dataToIllustration[category] ?? category}.png"
+                            src="{base}/img/full/{dataToIllustration[category] ?? category}.png"
                             alt="storefront"
                             class:on={visitOrder[activeStep].includes(category)}
                             bind:this={storeInfo[i]}

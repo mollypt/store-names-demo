@@ -7,6 +7,7 @@
     import nameMap from "$data/category-name-map.csv";
     import summary from "$data/name_summary.csv";
     import SearchBar from "$components/story/searchbar.svelte";
+	import { base } from "$app/paths";
 
 
     // Get mapping of data names to illustration names
@@ -93,7 +94,7 @@
             <div class="name-item" animate:flip={{ duration: 500 }} >
 
                 <button class="grid-item" onclick={() => handleSelectName(entry.name)} >
-                    <img src="/img/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
+                    <img src="{base}/img/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
                     <div class="name-container" 
                         class:selected={entry.name===selectedName}
                         class:off={selectedName}>
@@ -126,12 +127,12 @@
                         </div>
                         <div class="top-categories detail">
                             <p>...appears most commonly on...</p>
-                            <img src="/img/full/{dataToIllustration[topRawCategories[selectedName]]??topRawCategories[selectedName]}.png" alt="drawing of storefront">
+                            <img src="{base}/img/full/{dataToIllustration[topRawCategories[selectedName]]??topRawCategories[selectedName]}.png" alt="drawing of storefront">
                             <Leaderboard metric="percent" showValues={true} numberRows=5 name={selectedName} getTopValue={getTopCategory}></Leaderboard>
                         </div>
                         <div class="concentration-categories detail">
                             <p>...appears more often than average on...</p>
-                            <img src="/img/full/{dataToIllustration[topRelCategories[selectedName]]??topRelCategories[selectedName]}.png" alt="drawing of storefront">
+                            <img src="{base}/img/full/{dataToIllustration[topRelCategories[selectedName]]??topRelCategories[selectedName]}.png" alt="drawing of storefront">
                             <!-- <div class="leaderboard-container"> -->
                                 <Leaderboard metric="index" showValues={true} numberRows=5 name={selectedName} getTopValue={getOverrepresentedCatogory}></Leaderboard>
                             <!-- </div> -->

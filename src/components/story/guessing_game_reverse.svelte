@@ -3,6 +3,7 @@
     import storeOrders from "$data/quiz-order.csv";
     import script from "$data/quiz-script.csv";
     import nameMap from "$data/category-name-map.csv";
+	import { base } from "$app/paths";
 
     /*** SCROLLY ***/
     let value = $state(-1);
@@ -128,12 +129,12 @@
                                     <!-- blank storefront -->
                                     <img
                                         class="blank"
-                                        src="/img/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png"
+                                        src="{base}/img/guessing-game/{dataToIllustration[store]}-gray-{i+1}.png"
                                         alt="Storefront"
                                     />
                                     <img
                                         class="full"
-                                        src="/img/guessing-game/{dataToIllustration[store]}-fill-{i+1}.png"
+                                        src="{base}/img/guessing-game/{dataToIllustration[store]}-fill-{i+1}.png"
                                         alt="Storefront"
                                         onclick={() => {
                                             if (isActive) chooseAnswer(i);
@@ -144,7 +145,7 @@
                                     <!-- Revealed storefront -->
                                     <img
                                         class={isCorrect ? "full revealed" : "reveal"}
-                                        src="/img/guessing-game/{dataToIllustration[store]}-{isCorrect ? "fill" : "reveal"}-{i+1}.png"
+                                        src="{base}/img/guessing-game/{dataToIllustration[store]}-{isCorrect ? "fill" : "reveal"}-{i+1}.png"
                                         alt="Storefront"
                                     />
                                 {/if}

@@ -3,7 +3,8 @@
 	import Mini from '$components/story/mini-draft.svelte'
 	import story from "$data/story-new.json";
 	let value = $state();
-	
+	import { base } from "$app/paths";
+
 	let cumulativeDistance = $derived(
 		script.slice(0, Math.min(value+1, script.length)).reduce((sum, d) => sum + d.increment, 0)
 	);
@@ -180,7 +181,7 @@
 			{#each storesInOrder as store, i}
 			<div class="store-slot" class:blur={!script[(value??0)]["highlight"].includes(store)}>
 				<div class="building-container">
-					<img class="building" id={store} src="/img/storefronts_merged/{dataNamesToIllustrationNames[store]}.png" alt="storefront">
+					<img class="building" id={store} src="{base}/img/storefronts_merged/{dataNamesToIllustrationNames[store]}.png" alt="storefront">
 				</div>
 				{#if (script[(value??0)]["highlight"].includes(store))}
 					<Mini category={store} metric={script[(value??0)]["metric"]} />
