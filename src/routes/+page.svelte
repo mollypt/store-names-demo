@@ -14,7 +14,7 @@
     import { tick } from "svelte";
 	import story from "$data/story.json";
 	import story2 from "$data/story-new.json";
-
+	import Quiz from "../components/story/quiz.svelte";
 	let { data } = $props();
 
 	version();
@@ -45,8 +45,9 @@
 	}
 </script>
 <Meta {title} {description} {url} {preloadFont} {keywords} />
+<Quiz sendIntroCompleteStatus={handleStatus}></Quiz>
 <!-- <GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse> -->
-<!-- {#if passIntro} -->
+{#if passIntro}
 	<div bind:this={titleSection}>
 		<Title />
 		<Paragraphs copy={story["intro"]}></Paragraphs>
@@ -55,7 +56,7 @@
 	<Paragraphs copy={story2["gender-analysis"]}></Paragraphs> -
 	 <StreetNew></StreetNew>
 	 <ExploreSection></ExploreSection>
-<!-- {/if}  -->
+{/if} 
 
 <!-- <Minicontainer categories={["total","bakery", "pizzeria", "pub"]} hue = "red"></Minicontainer>  -->
 <!-- <Minicontainer categories={["auto_retail_service", "locksmith", "home_improvement"]} hue = "blue"></Minicontainer> -->
