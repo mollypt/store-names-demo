@@ -2,7 +2,7 @@ copy,stores,position,showGrid,hover
 Let's consider gender. ,,center,TRUE,
 Each categegory has its own breakdown between traditionally male and female names.,,center,,
 "For example, 81% of the names on barbershops are male. <br><br> Meanwhile, 80% of the names on hair salons are female.","hair_salon, barber",center,,
-Hardware stores and nail salons are the most strongly gendered... ,"hardware, nail_salon",center,,
+Hardware stores and nail salons are the most strongly gendered... ,"locksmith, nail_salon",center,,
 ...while tailors and dry cleaners are even.,clothes_tailor,right,,
 "77% of the names on garden centers are male. <br><br> Conversely, 70% of florist eponyms are female.","garden_center, florist",center,,
 Let’s look at restaurants: nearly 70% of their eponyms are male.,restaurant,right,,

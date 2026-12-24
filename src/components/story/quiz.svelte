@@ -34,6 +34,12 @@ const questionSubtitles = [
     "One of these names—Frank's, Caroline's, or Randy's—is far more likely than the others to be a barbershop.",
 ]
 
+const questionSubitles2 = [
+    "Which one is a pizzeria?",
+    "Which one is a bakery?",
+    "Which one is a barbershop?"
+]
+
 const answerExplanations = [
     "Tony's is much more likely than Carolyn's or Gary's to be a pizzeria.",
     "Ellie's is much more likely than Janet's or AJ's to be a bakery.",
@@ -70,7 +76,7 @@ $inspect("round correct:", roundCorrect)
             <div class="question-text-container">
                 <p class="question">{questions[currentRound]}</p>
                 <p class="question-explanation">{questionSubtitles[currentRound]}</p>
-                <p class="question-explanation">Which is it?</p>
+                <p class="question-explanation">{questionSubitles2[currentRound]}</p>
             </div>
         {:else}
             <!-- answer reveal -->

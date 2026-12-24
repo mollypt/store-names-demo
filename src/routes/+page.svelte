@@ -55,7 +55,9 @@
 	<Gender startStage={0} endStage={3} introScroll={true}/>
 	<Paragraphs copy={story2["gender-analysis"]}></Paragraphs> -
 	 <StreetNew></StreetNew>
+	 <Paragraphs copy={story2["conclusion"]}></Paragraphs> -
 	 <ExploreSection></ExploreSection>
+
 {/if} 
 
 <!-- <Minicontainer categories={["total","bakery", "pizzeria", "pub"]} hue = "red"></Minicontainer>  -->
