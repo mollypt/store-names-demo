@@ -4,6 +4,7 @@ import { base } from "$app/paths";
 
 let { sendIntroCompleteStatus } = $props();
 
+// to do: move to archieML doc
 const storesBlankByRound = [
     ["pizza-gray-1","pizza-gray-2","pizza-gray-3"],
     ["bakery-blank-1","bakery-blank-2","bakery-blank-3"],

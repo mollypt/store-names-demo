@@ -303,7 +303,6 @@
         left: 5%;
         /* transform: translate(-50%, 0%); */
         background: white;
-        border: 2px solid black;
         border-radius: 2px;
         padding: 3%;
         width: 28%;
