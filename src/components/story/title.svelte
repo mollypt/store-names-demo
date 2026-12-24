@@ -18,12 +18,13 @@
 
 	h1 {
 		font-size: clamp(2.2rem, 7vw, 4rem);
-		font-weight: 400;
+		font-size: clamp(24px, 40vw, 50px);
+		font-weight: 600;
 		margin: 0;
 		width: 100%;
 		max-width: 100%;
-		font-family: "Carnaby Street Clean", sans-serif;
-		color: #437243;
+		font-family:  var(--font-sans), "Carnaby Street Blowout";
+		color: #000000;
 		padding: 1%;
 		box-sizing: border-box;
 		border-radius: 6px;

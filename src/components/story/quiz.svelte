@@ -1,33 +1,52 @@
 <script>
 import { base } from "$app/paths";
+	import { SymbolFlags } from "typescript";
 
 let { sendIntroCompleteStatus } = $props();
 
 const storesBlankByRound = [
     ["pizza-gray-1","pizza-gray-2","pizza-gray-3"],
-    ["pizza-gray-1","pizza-gray-2","pizza-gray-3"],
-    ["pizza-gray-1","pizza-gray-2","pizza-gray-3"]
+    ["bakery-blank-1","bakery-blank-2","bakery-blank-3"],
+    ["barber-blank-1","barber-blank-2","barber-blank-3"]
 ]
 
 const storesFilled = [
     ["pizza-fill-1","pizza-fill-2", "pizza-fill-3"],
-    ["pizza-fill-1","pizza-fill-2", "pizza-fill-3"],
-    ["pizza-gray-1","pizza-gray-2","pizza-gray-3"]
+    ["bakery-fill-1","bakery-fill-2", "bakery-fill-3"],
+    ["barber-fill-1","barber-fill-2","barber-fill-3"]
 ]
 
 const storesRevealed = [
-    ["pizza-reveal-1","pizza-reveal-2", "pizza-reveal-3"],
-    ["pizza-reveal-1","pizza-reveal-2", "pizza-reveal-3"],
-    ["pizza-reveal-1","pizza-reveal-2","pizza-reveal-3"]
+    ["pizza-reveal-1","pizza-fill-2", "pizza-reveal-3"],
+    ["bakery-reveal-1","bakery-reveal-2", "bakery-fill-3"],
+    ["barber-fill-1","barber-reveal-2","barber-reveal-3"]
 ]
 
-const recapStores =  ["pizza-reveal-1","pizza-reveal-1", "pizza-reveal-1"]
+const questions = [
+    '"Let\'s get pizza!\" your friend says.',
+    '"Then, I need to pick up a cake from the bakery.\"',
+    '"Have you ever gotten a haircut there?"'
+]
+
+const questionSubtitles = [
+    "One of these names—Carolyn's, Tony's, or Gary's—is far more likely than the others to be a pizzeria.",
+    "One of these names—Janet's, AJ's, or Ellie's—is far more likely than the others to be a bakery.",
+    "One of these names—Frank's, Caroline's, or Randy's—is far more likely than the others to be a barbershop.",
+]
+
+const answerExplanations = [
+    "Tony's is much more likely than Carolyn's or Gary's to be a pizzeria.",
+    "Ellie's is much more likely than Janet's or AJ's to be a bakery.",
+    "Frank's is much more likely than Caroline's or Randy's to be a barber."
+]
+
+const recapStores =  ["pizza-fill-2","bakery-fill-3", "barber-fill-1"]
 
 
 let currentRound = $state(0)
 let roundComplete = $state([false, false, false])
 let currentRoundSelected = $state(0)
-let correctAnswerIndices = [1, 2, 3]
+let correctAnswerIndices = [1, 2, 0]
 let roundCorrect = $state([])
 $inspect("round correct:", roundCorrect)
 </script>
@@ -49,8 +68,8 @@ $inspect("round correct:", roundCorrect)
         {:else if !roundComplete[currentRound]}
         <!-- question -->
             <div class="question-text-container">
-                <p class="question">Let's grab pizza!</p>
-                <p class="question-explanation">One of these stores is more likely to be a pizzeria.</p>
+                <p class="question">{questions[currentRound]}</p>
+                <p class="question-explanation">{questionSubtitles[currentRound]}</p>
                 <p class="question-explanation">Which is it?</p>
             </div>
         {:else}
@@ -65,13 +84,13 @@ $inspect("round correct:", roundCorrect)
                                 {:else}
                                     <p class="answer">Incorrect!</p>
                                 {/if}
-                                <p class="answer-explanation">Tony's is much more likely than Carolyn's or Gary's to be a pizzeria.</p>
+                                <p class="answer-explanation">{answerExplanations[currentRound]}</p>
                                 <button class="next-stop" aria-label="Next" onclick={()=> {
                                     currentRound+=1
                                     answerRevealed = false
                                     }    
                                 }>
-                                    Next stop &gt&gt
+                                    {currentRound==2 ? "See results" : "Next stop"} &gt&gt
                                 </button>
                             {/if}
                         </div>
@@ -184,9 +203,9 @@ $inspect("round correct:", roundCorrect)
 }
 
 .title {
-    font-size: clamp(32px, 45vw, 64px);
+    font-size: clamp(24px, 40vw, 50px);
     font-weight: bold;
-    font-family: 'Carnaby Street Blowout'
+    font-family: var(--font-sans),'Carnaby Street Blowout'
 }
 
 .question {
@@ -211,7 +230,7 @@ $inspect("round correct:", roundCorrect)
 .answer-col {
     flex: 0 0 33%;
     text-align: center;
-    border: 1px solid blue;
+    /* border: 1px solid blue; */
 }
 
 .answer-text {
@@ -244,6 +263,7 @@ $inspect("round correct:", roundCorrect)
     font-size: medium;
     letter-spacing: -.02em;
     font-size: clamp(14px, 1.1vw, 17px);
+    text-decoration: underline;
 }
 
 .continue-button {
@@ -305,6 +325,8 @@ $inspect("round correct:", roundCorrect)
     padding: 0;
     background: none;
     cursor: pointer;
+    display: flex;
+    align-items: flex-end;
     /* border: 2px solid orange */
 }
 
@@ -314,7 +336,8 @@ $inspect("round correct:", roundCorrect)
     height: auto;
 }
 
-img.blank {
+img.blank,
+img.recap {
     /* border: 1px solid orange; */
     object-position: center bottom;
 }
