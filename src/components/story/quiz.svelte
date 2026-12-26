@@ -24,8 +24,8 @@ const storesRevealed = [
 ]
 
 const questions = [
-    '"Let\'s get pizza!\" your friend says.',
-    '"Then, I need to pick up a cake from the bakery.\"',
+    '"Let\'s grab pizza!\" your friend says.',
+    '"Then, I need to pick up a cake for the party.\"',
     '"Have you ever gotten a haircut there?"'
 ]
 
@@ -36,15 +36,15 @@ const questionSubtitles = [
 ]
 
 const questionSubitles2 = [
-    "Which one is a pizzeria?",
-    "Which one is a bakery?",
-    "Which one is a barbershop?"
+    "Which one is most likely to be a pizzeria?",
+    "Which one is most likely to be a bakery?",
+    "Which one is most likely to be a barbershop?"
 ]
 
 const answerExplanations = [
     "Tony's is much more likely than Carolyn's or Gary's to be a pizzeria.",
     "Ellie's is much more likely than Janet's or AJ's to be a bakery.",
-    "Frank's is much more likely than Caroline's or Randy's to be a barber."
+    "Frank's is much more likely than Caroline's or Randy's to be a barbershop."
 ]
 
 const recapStores =  ["pizza-fill-2","bakery-fill-3", "barber-fill-1"]
@@ -184,7 +184,7 @@ $inspect("round correct:", roundCorrect)
 .text-container {
     height: 40%;
     width: 100%;
-    background-color: rgb(231, 249, 254);
+    background-color: rgb(238, 248, 251);
     /*formerly blue*/
 }
 
@@ -280,7 +280,7 @@ $inspect("round correct:", roundCorrect)
 .quiz-viewport {
     width: 100%;
     height: fit-content;
-    background: rgb(231, 249, 254);
+    background: rgb(238, 248, 251);
     /* background: lightgreen; */
     overflow: hidden;
     display: flex;
