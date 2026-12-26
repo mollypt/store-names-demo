@@ -31,16 +31,25 @@
     const visitOrder = script.map(entry=>entry.categoryToVisit.split(","))
     const metricOrder = script.map(entry=>entry.metric)
     let currentMetric = $derived(metricOrder[activeStep])
-    let bgColor = $derived(currentMetric==="count" ? "#96d2ff" : "#f57542")
+    // let topBgColor = $derived(currentMetric==="count" ? "#96d2ff" : "#f57542")
+    let topBgColor = $derived(
+        currentMetric === "count" ? "rgba(150, 210, 255, 0.8)" : "rgba(245, 117, 66, 0.8)"
+    )
+    // let otherBgColor =  $derived(currentMetric==="count" ? "#96d2ff" : "#f57542")
+    let otherBgColor = $derived(
+        currentMetric === "count" ? "rgba(150, 210, 255, 0.3)" : "rgba(245, 117, 66, 0.3)"
+    )
     const copyArrRaw = script.map(entry=>entry.narration)
     const nameSpans = script.map(entry=>entry.nameSpan.split(","))
+    const topNames = script.map(entry=>entry.topName.split(","))
     const categorySpans = script.map(entry=>entry.categorySpan.split(","))
     const copyArr = $derived(copyArrRaw.map((c, i)=> {
         let stepCopy = c;
         nameSpans[i].forEach(n=>{
             if (!n) return;
+            console.log(topNames[i], n.trim(), topNames[i].includes(n))
             stepCopy = stepCopy.replace(n.trim(), 
-            `<span class="name-span-street" style="background-color: ${bgColor}">${n.trim()}</span>`)
+            `<span class="name-span-street" style="background-color: ${topNames[i].includes(n.trim()) ? topBgColor : otherBgColor}">${n.trim()}</span>`)
         })
         categorySpans[i].forEach(n=>{
             if (!n) return;
@@ -82,7 +91,6 @@
     // Update offset current step
     $effect(() => {
         if (!viewportWidth || !storeInfo[activeStoreIndex[0]]) return;
-
         tick().then(() => {
             requestAnimationFrame(() => {
                 center();
@@ -116,9 +124,7 @@
                         {/if}
                     </div>
                 {/each}
-                <!-- <div class="sky"></div> -->
                 <div class="sidewalk"></div>
-                <!-- <div class="road"></div> -->
             </div>
         </div>
     </div>

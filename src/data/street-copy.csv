@@ -1,18 +1,18 @@
-categoryToVisit,metric,narration,nameSpan,categorySpan
-"child_care,pet",count,Noah is the most common name on daycares and pet shops.<br><br>Both caregories commonly reference Noah's Ark.,Noah,"daycares, pet shops"
-nail_salon,count,"Kim, which can appear as either a first or last name, is the most popular on nail salons. ",Kim,nail salons
-chinese,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,Chinese restaurants
-mexican,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,Mexican restaurants
-pizzeria,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,pizzerias
-pub,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,pubs
-"auto_retail_service,home_improvement",count,The top names on auto mechanics and home improvement services are pretty similar—and generic.,,"auto mechanics, home improvement"
-"auto_retail_service,home_improvement",percent,"Instead, let's look at the names most <b>concentrated</b> in each category. <br><br> This allows us to see the names most associated with a category, not just the ones that appear most often. ","Conrad's, Aaron's",
-"auto_retail_service,home_improvement",percent,"43% of all Conrad's are mechanics. Meanwhile, 30% of all Aaron's are home improvement and repair services.","Conrad's, Aaron's",
-pet,percent,"Only Noah and Debbie are among the top pet store names by both count and concentration. <br><br> Names like Amber and Dawn are less common overall. But when they do appear, they are unusually likely to be on a pet shop. ","Noah,Debbie, Amber,Dawn, April",pet store
+categoryToVisit,metric,narration,nameSpan,categorySpan,topName
+"child_care,pet",count,Noah is the most common name on daycares and pet shops.<br><br>Both caregories commonly reference Noah's Ark.,Noah,"daycares, pet shops",Noah
+nail_salon,count,"Kim, which can appear as either a first or last name, is the most popular on nail salons. ",Kim,nail salons,Kim
+chinese,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,Chinese restaurants,
+mexican,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,Mexican restaurants,
+pizzeria,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,pizzerias,
+pub,count,"We can see the most common names on Chinese restaurants, Mexican restaurants, pizzerias, and pubs.",,pubs,
+"auto_retail_service,home_improvement",count,The top names on auto mechanics and home improvement services are pretty similar—and generic.,,"auto mechanics, home improvement",
+"auto_retail_service,home_improvement",percent,"Instead, let's look at the names most <b>concentrated</b> in each category. <br><br> This allows us to see the names most associated with a category, not just the ones that appear most often. ","Conrad's, Aaron's",,"Conrad's, Aaron's"
+"auto_retail_service,home_improvement",percent,"43% of all Conrad's are mechanics. Meanwhile, 30% of all Aaron's are home improvement and repair services.","Conrad's, Aaron's",,"Conrad's, Aaron's"
+pet,percent,"Only Noah and Debbie are among the top pet store names by both count and concentration. <br><br> Names like Amber and Dawn are less common overall. But when they do appear, they are unusually likely to be on a pet shop. ","Noah,Debbie, Amber,Dawn, April",pet store,Noah
 florist,percent,"Many of the names concentrated on florists are thematic, like Faye, April, and Lily...
-","Faye, April, Lilly",florists
-florist,percent,"...while other names—like Beverly, Marilyn, and Carolyn—have an implicit association. ","Beverly, Marilyn, Carolyn",
-bakery,percent,"Likewise, names like Millie, Polly, and Ellie are most likely to appear on bakeries. ","Millie, Polly, Ellie",bakery
-hair_salon,percent,Diva is the most strongly associated with hair salons... ,Diva,hair salons
-nail_salon,percent,... while Queen is among the most concentrated on nail salons. <br><br> Le is by far the most concentrated name in the category.,"Queen, Le",nail salons
-clothes_tailor,percent,Sun stands apart as the most strongly tied to dry cleaners and tailors. ,Sun, dry cleaners and tailors
+","Faye, April, Lily",florists,Faye
+florist,percent,"...while other names—like Beverly, Marilyn, and Carolyn—have an implicit association. ","Beverly, Marilyn, Carolyn",,
+bakery,percent,"Likewise, names like Millie, Polly, and Ellie are most likely to appear on bakeries. ","Millie, Polly, Ellie",bakery,Millie
+hair_salon,percent,Diva is the most strongly associated with hair salons... ,Diva,hair salons,Diva
+nail_salon,percent,... while Queen is among the most concentrated on nail salons. <br><br> Le is by far the most concentrated name in the category.,"Queen, Le",nail salons,Le
+clothes_tailor,percent,Sun stands apart as the most strongly tied to dry cleaners and tailors. ,Sun, dry cleaners and tailors,Sun

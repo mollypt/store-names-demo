@@ -10,7 +10,6 @@
 	import Street from "../components/story/street-testing.svelte";
 	import StreetNew from "../components/story/street.svelte";
 	import ExploreSection from "../components/story/explore.svelte";
-	import GameReverse from "../components/story/guessing_game_reverse.svelte";
     import { tick } from "svelte";
 	import story from "$data/story.json";
 	import story2 from "$data/story-new.json";
@@ -46,7 +45,6 @@
 </script>
 <Meta {title} {description} {url} {preloadFont} {keywords} />
 <Quiz sendIntroCompleteStatus={handleStatus}></Quiz>
-<!-- <GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse> -->
 {#if passIntro}
 	<div bind:this={titleSection}>
 		<Title />

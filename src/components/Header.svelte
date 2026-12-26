@@ -14,8 +14,9 @@
 <style>
 
 	header {
-		background: rgb(231, 249, 254);
-	}
+		/* sky blue */
+		background: rgb(238, 248, 251); 
+	} 
 	
 	.wordmark {
 		max-width: 14em;

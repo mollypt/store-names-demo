@@ -55,7 +55,6 @@ let roundComplete = $state([false, false, false])
 let currentRoundSelected = $state(0)
 let correctAnswerIndices = [1, 2, 0]
 let roundCorrect = $state([])
-$inspect("round correct:", roundCorrect)
 </script>
 <div class="quiz-container">
     <div class="text-container">
@@ -172,10 +171,6 @@ $inspect("round correct:", roundCorrect)
 .quiz-container {
     width: 100svw;
     height: 100svh;
-    /* padding: 1%; */
-    /* background: lightpink; */
-    background: rgb(250, 242, 232);
-    background: rgba(251, 247, 244, 0.828);
     display: flex;
     flex-direction: column;
     font-family: var(--font-sans)
@@ -184,7 +179,7 @@ $inspect("round correct:", roundCorrect)
 .text-container {
     height: 40%;
     width: 100%;
-    background-color: rgb(238, 248, 251);
+    background-color: rgb(238, 248, 251); /* sky blue */
     /*formerly blue*/
 }
 
