@@ -296,7 +296,6 @@
         .entry .entry-bar-outline {
             flex: 0 0 55%;
             width: 50%;
-            border: 2px solid rgb(0, 0, 0);
         }
 
         .heading p.name {

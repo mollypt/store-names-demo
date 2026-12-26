@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { geoAlbersUsa } from 'd3-geo';
     import { csv } from 'd3-fetch';
+    import { base } from "$app/paths";
 
     let { name, onNewMap } = $props();
 
@@ -10,7 +11,7 @@
     let isLoaded = $state(false);
 
     onMount(async () => {
-        const coordinates = await csv("/coordinates.csv");
+        const coordinates = await csv(`${base}/coordinates.csv`);
 
         // console.log("CSV rows loaded:", coordinates.length);
         // console.log("CSV columns:", coordinates.columns);
@@ -63,7 +64,7 @@
 <div class="map-container">
     <svg viewBox="0 0 975 610">
         <image
-            href="/us-states.svg"
+            href={`${base}/us-states.svg`}
             x="0"
             y="0"
             width="975"

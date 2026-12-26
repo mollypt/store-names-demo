@@ -1,7 +1,12 @@
 {
+  "conclusion": [
+    "Many names are tied to categories for easily explainable reasons, such as an ethnic background or thematic relevance. Other names have equally strong associations but lack an explicit connection. What is it about Carolyn and Marilyn, or Amber and Dawn, or Gary and Ron, that make them gravitate towards florists, pet shops, or auto mechanics? Taken together, storefront eponyms show us that names hold implicit, and yet concrete, connotations about our commercial—and social—roles.",
+    "Each name has its own associations, and in turn, a unique profile across storefront business categories. My name, Molly—which sounds like the -y names we saw on bakeries, but is also Irish—accordingly shows up on a mix of clothing stores, bakeries, and pubs.",
+    "Here, you can explore the profiles of each name occurring more than 150 times in the dataset. What can you find?"
+  ],
   "gender": [
     "For one, we have granular expectations concerning gender.",
-    "Each business categegory has a different breakdown of traditionally gendered names.",
+    "Each business category has a different breakdown of traditionally gendered names.",
     "Hair salons are x percent female, while barbershops are y percent male.",
     "Nail salons are x percent female, while tattoo parlors are y percent male.",
     "The names on garden centers are male 77% of the time. <br><br> Conversely, 70% of florist eponyms are female.",
@@ -13,7 +18,7 @@
     ""
   ],
   "gender-analysis": [
-    "Storefront names illustrate the particularity of our gendered expectations. For one, stereotypes are pronounced: daycares and pet shops, both related to caretaking, are overwhelmingly female. Business categories related to physical labor, like hardware stores, garden centers, and mechanics, are almost entirely male.",
+    "Storefront names illustrate the particularity of our gendered expectations. It is not surprising that  categories related to physical labor are mostly male, but it is striking that hardware stores, garden centers, and mechanics, are all almost entirely male. Daycares and pet shops, both related to caretaking, are overwhelmingly female.",
     "The subtle differences between categories are also telling. The fact that jewelry stores skew male, while clothing stores are mostly female, suggests women hold authority over style until it becomes luxury. Our associations between gender and food are evidenced by the names used across dining and drinking establishments, which show that sweeter, lighter fare is more feminine. Interestingly, though, restaurant eponyms are generally male, inverting the traditional notion that women belong in the kitchen.",
     "In fact, most categories are mostly male, raising the question: are most storefront names male because most small business owners are male? In the U.S., only one out of five businesses are woman-owned. Even so, a store’s name is meaningful in that it reveals the <i> kind </i> of person a store owner thinks customers would trust.",
     "To be sure, an eponym doesn’t always reveal the owner’s gender. And plenty of storefronts use eponyms that aren’t obviously gendered.",

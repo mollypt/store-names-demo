@@ -13,6 +13,8 @@
 		axisBottom,
 	} from "d3";
     import displayNames from "$data/display-name-map.csv";
+	import { base } from "$app/paths";
+
 
 	// Scrolly
 	let value = $state(undefined);
@@ -465,7 +467,7 @@ const dataNamesToIllustrationNames = {
 						>
 							<img
 								class="building"
-								src="/img/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
+								src="{base}/img/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
 								alt="storefront"
 							/>
 						</div>

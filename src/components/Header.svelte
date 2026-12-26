@@ -14,7 +14,7 @@
 <style>
 
 	header {
-		background: #fdfaf4
+		background: rgb(231, 249, 254);
 	}
 	
 	.wordmark {
