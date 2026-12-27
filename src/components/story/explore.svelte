@@ -1,6 +1,5 @@
 <script>
 	import data from "$data/name_counts_by_industry.csv"
-    import Button from "$components/ui/Button.svelte";
     import Leaderboard from "$components/story/leaderboard.svelte";
     import { flip } from "svelte/animate";
     import Map from "$components/story/map.svelte"
@@ -32,17 +31,18 @@
 
     let selectedName = $state()
 
-    let numStates = $state()
-    let numStores = $state()
+    let numStates = $state(null)
+    let numStores = $state(null)
     let topCategory = $state()
     let topCategoryOverrep = $state()
 
     $effect(() => {
         selectedName; 
-        numStates = 0;
-        numStores = 0;
+        numStates = null;
+        numStores = null;
     });
 
+    /* set from map component */
     function getCountInfoFromMap(count, states) {
         numStates = states;
         numStores = count;
@@ -54,20 +54,13 @@
         topCategoryOverrep = category
     }
 
-    $inspect(selectedName)
-
-    /* gets x and y of name button */
     function handleSelectName(name) {
-        console.log("selecting name")
         selectedName = selectedName === name ? null : name;
     }
 
     $effect(() => {
         document.body.style.overflow = selectedName ? "hidden" : "";
-
-        return () => {
-            document.body.style.overflow = "";
-        };
+        return () => {document.body.style.overflow = "";};
     });
 
 </script>
@@ -114,13 +107,19 @@
                     aria-label="Close modal"
                     onclick={() => selectedName = null}
                 ></button>
-                {#key selectedName}
+                <!-- {#key selectedName} -->
                 <div class="modal" >
                     <button class="x" onclick={() => selectedName = null}>×</button>
                     <h2>{selectedName}</h2>
                     <div class="details-container">
                         <div class="geo detail">
-                            <p>...appears on {Number(numStores).toLocaleString()} stores across {Number(numStates).toLocaleString()} states</p>
+
+                            {#if numStores !== null && numStates !== null}
+                               <p>...appears on {numStores.toLocaleString()} stores across {numStates.toLocaleString()} states</p>
+                            {:else}
+                                <!-- <p>Loading map...</p> -->
+                            {/if}
+                            <!-- <p>...appears on {Number(numStores).toLocaleString()} stores across {Number(numStates).toLocaleString()} states</p> -->
                             <div class="map-container">
                                 <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
                             </div>
@@ -139,7 +138,7 @@
                         </div>
                     </div>
                 </div>
-                {/key}
+                <!-- {/key} -->
             {/if}
         </div>
     </div>

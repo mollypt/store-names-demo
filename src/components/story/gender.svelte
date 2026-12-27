@@ -30,7 +30,6 @@
         displayNames.map(row => [row.data, row.display])
     );
 
-
 	/* Parse narration csv */
 	const copyArr = copy.map(entry=>entry["copy"])
 	const positionsArr = copy.map(entry=>entry["position"])
@@ -72,14 +71,9 @@
 	const cellHeight = $derived(cellWidth);
 	const gridStoreWidth = $derived(cellWidth * 0.98);
 
-
 	// Initial grid positions
 	const gridX = (i) => {
-		return (
-			gridPadding +
-			(i % cols) * cellWidth +
-			cellWidth / 2
-		);
+		return (gridPadding + (i % cols) * cellWidth + cellWidth / 2);
 	};
 
 	const gridY = (i) => {
@@ -119,7 +113,6 @@
 		for (let i = 0; i < 300; ++i) {
 			sim.tick();
 		}
-
 		return dataPoints;
 	});
 
@@ -150,14 +143,11 @@ const highlightY = $derived.by(() => {
 	if (!storePositions.length || !currentHighlights.length) {
 		return positions;
 	}
-
 	const boxSize = gridStoreWidth * 0.9;
 	const gap = 50;
 	const collisionDistance = boxSize + gap;
-
 	const minY = margin.top + boxSize / 2;
 	const maxY = height - margin.bottom - boxSize / 2;
-
 	const searchStep = 2;
 
 	// Keep original indices so the resulting positions map
@@ -175,10 +165,8 @@ const highlightY = $derived.by(() => {
 	const overlaps = (a, b, yA = a.point.y, yB = b.point.y) => {
 		const overlapsX =
 			Math.abs(a.point.x - b.point.x) < collisionDistance;
-
 		const overlapsY =
 			Math.abs(yA - yB) < collisionDistance;
-
 		return overlapsX && overlapsY;
 	};
 
@@ -196,19 +184,12 @@ const highlightY = $derived.by(() => {
 
 	// The generic restaurant should remain at its original position.
 	const fixedIndices = highlighted
-		.map((item, i) =>
-			item.point.category === "restaurant" ? i : -1
-		)
-		.filter((i) => i !== -1);
+		.map((item, i) => item.point.category === "restaurant" ? i : -1).filter((i) => i !== -1);
 
 	// Try placing the movable stores around the stores we've decided
 	// to keep fixed. Return null if all movable stores cannot be placed.
 	const placeMovable = (fixed, movable) => {
-		const placed = fixed.map((item) => ({
-			item,
-			y: item.point.y
-		}));
-
+		const placed = fixed.map((item) => ({item, y: item.point.y}));
 		const result = new Map();
 
 		// Fixed stores retain original positions
@@ -221,40 +202,20 @@ const highlightY = $derived.by(() => {
 			let chosenY = null;
 
 			// Try the original position, then down, then up
-			for (
-				let distance = 0;
-				distance <= height;
-				distance += searchStep
-			) {
-				const candidates =
-					distance === 0
-						? [originalY]
-						: [
-							originalY + distance,
-							originalY - distance
-						];
+			for (let distance = 0; distance <= height; distance += searchStep) {
+				const candidates = distance === 0? [originalY]
+						: [originalY + distance, originalY - distance];
 
 				for (const candidateY of candidates) {
-					if (
-						candidateY < minY ||
-						candidateY > maxY
-					) {
-						continue;
-					}
-
-					const candidate = {
-						point: item.point
-					};
+					if (candidateY < minY ||candidateY > maxY
+					) { continue; }
+					const candidate = { point: item.point };
 
 					const collision = placed.some((other) => {
 						const overlapsX =
-							Math.abs(item.point.x - other.item.point.x) <
-							collisionDistance;
+							Math.abs(item.point.x - other.item.point.x) < collisionDistance;
 
-						const overlapsY =
-							Math.abs(candidateY - other.y) <
-							collisionDistance;
-
+						const overlapsY = Math.abs(candidateY - other.y) < collisionDistance;
 						return overlapsX && overlapsY;
 					});
 
@@ -263,22 +224,14 @@ const highlightY = $derived.by(() => {
 						break;
 					}
 				}
-
 				if (chosenY !== null) break;
 			}
-
 			if (chosenY === null) {
 				return null;
 			}
-
 			result.set(item.index, chosenY);
-
-			placed.push({
-				item,
-				y: chosenY
-			});
+			placed.push({ item, y: chosenY });
 		}
-
 		return result;
 	};
 
@@ -287,9 +240,7 @@ const highlightY = $derived.by(() => {
 	const candidates = [];
 
 	for (let mask = 0; mask < (1 << n); mask++) {
-		const group = highlighted.filter((_, i) =>
-			mask & (1 << i)
-		);
+		const group = highlighted.filter((_, i) => mask & (1 << i));
 
 		// generic restaurant fixed
 		const includesFixed = fixedIndices.every((i) =>
@@ -320,29 +271,16 @@ const highlightY = $derived.by(() => {
 			for (const [index, y] of result) {
 				positions[index] = y;
 			}
-
 			return positions;
 		}
 	}
-
 	// Fallback: retain original positions if no valid arrangement
 	// found within the plotting bounds.
 	return positions;
 });
 
-// const displayNames = {
-// 	"child_care": "Child care",
-// 	"butcher_deli": "Deli",
-// 	"ice_cream_candy": "Ice cream shop",
-// 	"books": "Bookstore",
-// 	"liquor_smoke": "Liquor store",
-// 	"bike": "Bike shop",
-// 	"pet": "Pet shop",
-// 	"auto_retail_service": "Mechanic",
-// 	"antique and vintage": "Antique & Vintage",
-// 	"furniture_and_home": "Furniture & Home"
-// }
 
+// to do: separate and sync with street imgs
 const dataNamesToIllustrationNames = {
 	"bowling and arcade": "pizza",
 	"child_care": "daycare",
@@ -387,7 +325,20 @@ const dataNamesToIllustrationNames = {
 	"bike": "bike",
 	"car_dealership": "car"
 };
-	let hoveredCategory = $state(null);
+
+// pre-load images
+$effect(() => {
+    const images = [
+        ...new Set(storePositions.map(point =>`${base}/img/uniques_full/${dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png`)
+        )
+    ];
+    images.forEach(src => {
+		const img = new Image();
+        img.src = src;
+    });
+});
+
+let hoveredCategory = $state(null);
 </script>
 
 <div class="outer-container">
@@ -398,9 +349,7 @@ const dataNamesToIllustrationNames = {
 				bind:clientHeight={plotHeight}
 			>
 				<svg width={width} height={height}>
-					<g
-						class="axis x-axis"
-						transform="translate(0, {height - margin.bottom})"
+					<g class="axis x-axis" transform="translate(0, {height - margin.bottom})"
 						opacity={arrangementArr[activeStep] ? 0 : 1} // show if not grid
 					></g>
 				</svg>
@@ -417,8 +366,7 @@ const dataNamesToIllustrationNames = {
 				<div class="storefronts-overlay">
 					<div class="pct-labels">
 						{#each storePositions as point}
-							<div
-								class="pct-label"
+							<div class="pct-label"
 								class:highlighted={currentHighlights.includes(point.category) || (point.category === hoveredCategory && exploreMode[activeStep])}
 								style="left: {point.x}px; top: {margin.top*1.25}px;"
 							>	
@@ -469,6 +417,7 @@ const dataNamesToIllustrationNames = {
 								class="building"
 								src="{base}/img/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
 								alt="storefront"
+								decoding="async"
 							/>
 						</div>
 					{/each}

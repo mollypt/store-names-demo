@@ -11,12 +11,8 @@
     let isLoaded = $state(false);
 
     onMount(async () => {
+        /* to do: optimize coord data processing */
         const coordinates = await csv(`${base}/coordinates.csv`);
-
-        // console.log("CSV rows loaded:", coordinates.length);
-        // console.log("CSV columns:", coordinates.columns);
-        // console.log("First row:", coordinates[0]);
-        // console.log("Selected name:", name);
 
         const index = new Map();
         for (const c of coordinates) {
@@ -28,7 +24,7 @@
         coordinatesByName = index;
         isLoaded = true;
 
-        console.log("Names indexed:", index.size);
+        console.log("# names indexed:", index.size);
     });
 
     let name_coords = $derived(coordinatesByName.get(name?.toLowerCase()) ?? []);
@@ -63,13 +59,15 @@
 </script>
 <div class="map-container">
     <svg viewBox="0 0 975 610">
-        <image
-            href={`${base}/us-states.svg`}
-            x="0"
-            y="0"
-            width="975"
-            height="610"
-        />      
+        {#if points.length>0}
+            <image
+                href={`${base}/us-states.svg`}
+                x="0"
+                y="0"
+                width="975"
+                height="610"
+            />     
+        {/if} 
         {#each points as point, i}
             <circle
                 cx={point[0]}
@@ -90,12 +88,6 @@
         height: auto;
         width: 100%;
         background-color: rgb(255, 255, 255);
-    }
-
-    .state-border {
-        stroke-width: .5px;
-        stroke-opacity: 1;
-        stroke: rgba(198, 198, 198, 0.217);
     }
 
     circle {
