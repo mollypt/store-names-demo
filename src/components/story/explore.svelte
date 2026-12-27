@@ -66,10 +66,9 @@
 </script>
     <div class="content-container">
         <div class="options-container">
-            <SearchBar
-                names={sortedNames}
-                onSelect={handleSelectName}
-            />
+            <div class="search-container">
+                <SearchBar names={sortedNames} onSelect={handleSelectName}/>
+            </div>
             <div class="sort-options">
                 <button class="count-order button" 
                     class:on={currentSortOrder=="count"}
@@ -79,7 +78,7 @@
                     class:on={currentSortOrder=="alpha"}
                     onclick={() =>currentSortOrder = "alpha"}
                     >Alphabetical</button>
-                </div>
+            </div>
         </div>
 
         <div class="name-list-container">
@@ -101,12 +100,9 @@
             {/each}
      
             {#if selectedName}
-                <button
-                    type="button"
-                    class="modal-backdrop"
+                <button type="button" class="modal-backdrop"
                     aria-label="Close modal"
-                    onclick={() => selectedName = null}
-                ></button>
+                    onclick={() => selectedName = null} ></button>
                 <!-- {#key selectedName} -->
                 <div class="modal" >
                     <button class="x" onclick={() => selectedName = null}>×</button>
@@ -115,11 +111,10 @@
                         <div class="geo detail">
 
                             {#if numStores !== null && numStates !== null}
-                               <p>...appears on {numStores.toLocaleString()} stores across {numStates.toLocaleString()} states</p>
+                               <p>...appears on {numStores.toLocaleString()} stores across {numStates.toLocaleString()} states...</p>
                             {:else}
                                 <!-- <p>Loading map...</p> -->
                             {/if}
-                            <!-- <p>...appears on {Number(numStores).toLocaleString()} stores across {Number(numStates).toLocaleString()} states</p> -->
                             <div class="map-container">
                                 <Map name={selectedName} onNewMap={getCountInfoFromMap}></Map>
                             </div>
@@ -156,31 +151,36 @@
     .options-container {
         display: flex;
         flex-direction: row;
-        gap: 2%;
-        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 1%;
         font-size: medium;
         font-weight: 600;
-        margin-bottom: 1%;
         letter-spacing: 0.02em;
+        align-items: flex-end;
+    }
 
+    .search-container {
+        flex: 1;
+        min-width: 0;
     }
 
     .sort-options {
         display: flex;
-        flex-direction: row;
-        flex: 0 0 50%;
+        flex: 0 0 auto;
         justify-content: flex-end;
         align-items: flex-end;
-        gap: 2%;
+        gap: 6px;
     }
 
     .button {
-        padding: 1%;
+        padding: 6px 8px;
         border: 2px solid black;
         border-radius: 6px;
         opacity: .5;
-        height: 50%;
-        font-size: large
+        white-space: nowrap;
+        font-size: clamp(12px, 3vw, 16px);
     }
 
     .button.on {
@@ -190,10 +190,8 @@
     .name-list-container {
         font-size: 1.7rem;
         display: grid;
-        /* flex-direction: row; */
         flex-wrap: wrap;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        /* justify-content: space-between; */
         text-transform: capitalize;
         position: relative;
         gap: 2%;
@@ -201,9 +199,6 @@
     }
 
     .grid-item {
-        /* width: 10svw;
-        height: 10svw; */
-        /* border: 1px solid blue; */
         display: flex;
         flex-direction: column;
         justify-content: center;
