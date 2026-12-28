@@ -22,7 +22,7 @@
 		margin: 0;
 		width: 100%;
 		max-width: 100%;
-		font-family: "Carnaby Street Clean", var(--font-sans), "Carnaby Street Blowout";
+		font-family: "Carnaby Street Blowout", var(--font-sans);
 		color: #000000;
 		padding: 1%;
 		box-sizing: border-box;

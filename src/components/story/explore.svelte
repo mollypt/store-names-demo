@@ -267,6 +267,7 @@
     h2 {
         margin: 1.5%;
         margin-bottom: 0;
+        font-family: "Carnaby Street Blowout"
     }
 
     .modal .x {
