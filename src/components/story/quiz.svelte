@@ -424,12 +424,16 @@ img.blank:not(.visible)  {
 }
 
 @media (max-width: 600px) {
+
+    .title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
     .answer {
-        font-size: large;
+        font-size: x-large;
     }
 
     .answer-explanation {
-        font-size: medium;
+        font-size: small;
     }
     
     .answer-text {
