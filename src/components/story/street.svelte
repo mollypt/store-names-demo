@@ -47,7 +47,6 @@
         let stepCopy = c;
         nameSpans[i].forEach(n=>{
             if (!n) return;
-            console.log(topNames[i], n.trim(), topNames[i].includes(n))
             stepCopy = stepCopy.replace(n.trim(), 
             `<span class="name-span-street" style="background-color: ${topNames[i].includes(n.trim()) ? topBgColor : otherBgColor}">${n.trim()}</span>`)
         })

@@ -25,10 +25,12 @@
     let currentSortOrder = $state("count")
 
     let sortedNames = $derived(
-        currentSortOrder==="count"
-        ? [...nameCounts].sort((a, b) => b.count - a.count)
-        : [...nameCounts].sort((a, b) => a.name.localeCompare(b.name)));
-
+        (
+            currentSortOrder === "count"
+                ? [...nameCounts].sort((a, b) => b.count - a.count)
+                : [...nameCounts].sort((a, b) => a.name.localeCompare(b.name))
+        ).filter(name => Number(name.count) >=150)
+    );
     let selectedName = $state()
 
     let numStates = $state(null)
@@ -83,20 +85,20 @@
 
         <div class="name-list-container">
             {#each sortedNames as entry, i (entry.name)}
-            <div class="name-item" animate:flip={{ duration: 500 }} >
+                    <div class="name-item" animate:flip={{ duration: 500 }} >
 
-                <button class="grid-item" onclick={() => handleSelectName(entry.name)} >
-                    <img src="{base}/img/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
-                    <div class="name-container" 
-                        class:selected={entry.name===selectedName}
-                        class:off={selectedName}>
-                
-                        <div class="name">{entry.name}</div>
-                        <p>{Number(entry.count).toLocaleString()} stores</p>
+                        <button class="grid-item" onclick={() => handleSelectName(entry.name)} >
+                            <img src="{base}/img/full/{dataToIllustration[topRelCategories[entry.name]]??topRelCategories[entry.name]}.png" alt="drawing of pizzeria">
+                            <div class="name-container" 
+                                class:selected={entry.name===selectedName}
+                                class:off={selectedName}>
                         
+                                <div class="name">{entry.name}</div>
+                                <p>{Number(entry.count).toLocaleString()} stores</p>
+                                
+                            </div>
+                        </button>
                     </div>
-                </button>
-            </div>
             {/each}
      
             {#if selectedName}
@@ -303,10 +305,6 @@
         border: 1.5px solid black;
     }
 
-    /* .geo {
-        flex: 0 0 40%;
-
-    } */
     .geo,
     .top-categories,
     .concentration-categories {
@@ -336,12 +334,6 @@
         margin: auto;
         max-width: 100%;
         max-height: 100%;
-    }
-    .leaderboard-container {
-        flex: 0 0 55%;
-        min-height: 0;
-        min-width: 95%;
-        margin: auto;
     }
 
     .detail img {

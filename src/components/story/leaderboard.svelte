@@ -102,7 +102,7 @@
 
     <div class="entries-container" bind:clientHeight={entriesHeight}>
         {#each listEntries as entry, i (entry.label)}
-            <div class="entry" class:hidden={entry.value < 0}>
+            <div class="entry" class:hidden={entry.value < 1 && metric==="index"}>
                 <div
                     class="entry-bar-outline"
                     bind:clientWidth={barWidth}
@@ -115,10 +115,7 @@
                         class:top={i === 0}
                     ></div>
 
-                    <div
-                        class="entry-name"
-                        style:font-size="{fontSize}px"
-                    >
+                    <div class="entry-name" style:font-size="{fontSize}px">
                         {dataToDisplay[entry.label]?.replaceAll("_", " ") ?? entry.label.replaceAll("_", " ")}
                     </div>
                 </div>
