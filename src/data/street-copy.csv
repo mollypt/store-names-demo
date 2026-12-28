@@ -10,7 +10,7 @@ pub,count,"We can see the most common names on Chinese restaurants, Mexican rest
 pet,percent,"Only Noah and Debbie are among the top pet store names by both count and concentration. <br><br> Names like Amber and Dawn are less common overall. But when they do appear, they are unusually likely to be on a pet shop. ","Noah,Debbie, Amber,Dawn, April",pet store,Noah
 florist,percent,"Many of the names concentrated on florists are thematic, like Faye, April, and Lily...
 ","Faye, April, Lily",florists,Faye
-florist,percent,"...while other names—like Beverly, Marilyn, and Carolyn—have an implicit connection to the category.","Beverly, Marilyn, Carolyn",,
+florist,percent,"...while other names—like Beverly, Marilyn, and Carolyn—do not have an explicit connection to the category.","Beverly, Marilyn, Carolyn",,
 bakery,percent,"Names like Millie, Polly, and Ellie are most likely to appear on bakeries. ","Millie, Polly, Ellie",bakery,Millie
 hair_salon,percent,Diva is the most strongly associated with hair salons... ,Diva,hair salons,Diva
 nail_salon,percent,... while Queen is among the most concentrated on nail salons.,"Queen, Le",nail salons,Le
