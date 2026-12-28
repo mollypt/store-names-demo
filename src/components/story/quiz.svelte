@@ -212,7 +212,7 @@ let roundCorrect = $state([])
 
 .question {
     font-weight: 500;
-    font-family: "Carnaby Street Clean";
+    font-family: "Carnaby Street Clean", var(--font-sans);
     font-size: clamp(28px, 3.2vw, 42px);
 
 }
@@ -249,7 +249,7 @@ let roundCorrect = $state([])
     font-weight: bold;
     font-size: x-large;
     letter-spacing: -.02em;
-    font-family: "Carnaby Street Clean";
+    font-family: "Carnaby Street Clean", var(--font-sans);
     font-size: clamp(24px, 2.8vw, 36px);
     font-weight: 500;
 }
