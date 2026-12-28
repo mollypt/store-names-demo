@@ -295,7 +295,7 @@ const dataNamesToIllustrationNames = {
 	"locksmith": "hardware",
 	"pet": "pet",
 	"diner": "diner",
-	"jewelry": "flower-shop",
+	"jewelry": "placeholder",
 	"hair_salon": "hair",
 	"sports_bar": "pub",
 	"sandwich": "diner",

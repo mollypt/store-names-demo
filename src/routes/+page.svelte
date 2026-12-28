@@ -7,7 +7,6 @@
 	import Gender from "$components/story/gender.svelte"
 	import copy from "$data/copy.json";
 	import version from "$utils/version.js";
-	import Street from "../components/story/street-testing.svelte";
 	import StreetNew from "../components/story/street.svelte";
 	import ExploreSection from "../components/story/explore.svelte";
     import { tick } from "svelte";
