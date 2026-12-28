@@ -205,15 +205,16 @@ let roundCorrect = $state([])
 }
 
 .title {
-    font-size: clamp(24px, 40vw, 50px);
-    font-weight: bold;
-    font-family: var(--font-sans),'Carnaby Street Blowout'
+    font-size: clamp(44px, 3.8vw, 60px);
+    font-weight: 500;
+    font-family: "Carnaby Street Clean", var(--font-sans),'Carnaby Street Blowout'
 }
 
 .question {
-    font-size: xx-large;
-    font-weight: 600;
-    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 500;
+    font-family: "Carnaby Street Clean";
+    font-size: clamp(28px, 3.2vw, 42px);
+
 }
 
 .result-text,
@@ -239,7 +240,7 @@ let roundCorrect = $state([])
     width: 50%;
     display: flex;
     flex-direction: column;
-    margin: auto
+    margin: auto;
 }
 
 .answer {
@@ -248,7 +249,11 @@ let roundCorrect = $state([])
     font-weight: bold;
     font-size: x-large;
     letter-spacing: -.02em;
-    font-size: clamp(18px, 2vw, 26px);
+    font-family: "Carnaby Street Clean";
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 500;
+
+
 }
 
 .answer-explanation {
