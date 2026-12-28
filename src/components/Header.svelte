@@ -15,7 +15,7 @@
 
 	header {
 		/* sky blue */
-		background: rgb(238, 248, 251); 
+		background: #EEF8FB
 	} 
 	
 	.wordmark {

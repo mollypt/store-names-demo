@@ -252,8 +252,6 @@ let roundCorrect = $state([])
     font-family: "Carnaby Street Clean";
     font-size: clamp(24px, 2.8vw, 36px);
     font-weight: 500;
-
-
 }
 
 .answer-explanation {
@@ -280,7 +278,7 @@ let roundCorrect = $state([])
 .quiz-viewport {
     width: 100%;
     height: fit-content;
-    background: rgb(238, 248, 251);
+    background: #EEF8FB;
     /* background: lightgreen; */
     overflow: hidden;
     display: flex;
@@ -290,7 +288,6 @@ let roundCorrect = $state([])
 .sidewalk {
     width: 400svw;
     height: 2.8svw; /* try: width for sidewalk height? */
-    /* background-color: orange; */
     border-top: 2px solid #160b03c2;
     border-bottom: 2px solid #160b03c2;
     background: repeating-linear-gradient(
@@ -423,5 +420,19 @@ img.blank:not(.visible)  {
 
 .dot.incorrect {
     background-color: red;
+}
+
+@media (max-width: 600px) {
+    .answer {
+        font-size: large;
+    }
+
+    .answer-explanation {
+        font-size: medium;
+    }
+    
+    .answer-text {
+        width: 100%;
+    }
 }
 </style>
