@@ -1,6 +1,6 @@
 copy,stores,position,showGrid,hover
 "For one, storefront eponyms reflect our gender expections. ",,center,TRUE,
-Each business categegory has a different breakdown of traditionally male and female names.,,center,,
+Each business category has a different breakdown of traditionally male and female names.,,center,,
 "For example, hair salons are x female, while barbershops are x male. ","hair_salon, barber",center,,
 "Meanwhile, auto mechanics and hardware stores have the greatest share of male names. ","auto_retail_service, locksmith",,,
 "Hair salons are x percent female, while barbershops are y percent male.","hair_salon, barber",center,,

@@ -1,6 +1,6 @@
 copy,stores,position,showGrid,hover
 Let's consider gender. ,,center,TRUE,
-Each categegory has its own breakdown between traditionally male and female names.,,center,,
+Each category has its own breakdown between traditionally male and female names.,,center,,
 "For example, 81% of the names on barbershops are male. <br><br> Meanwhile, 80% of the names on hair salons are female.","hair_salon, barber",center,,
 Hardware stores and nail salons are the most strongly gendered... ,"locksmith, nail_salon",center,,
 ...while tailors and dry cleaners are even.,clothes_tailor,right,,

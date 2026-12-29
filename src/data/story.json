@@ -5,7 +5,7 @@
     "An eponymous store name evokes familiarity, suggesting passersby are on a first-name basis with the neighborly baker, mechanic, or stylist behind it.",
     "But there’s more to it: A store name signals authority and trustworthiness, and eponyms are no exception. Research shows first names carry connotations about age, socio-economic status, ethnicity, and a variety of personal qualities like intelligence, confidence, and honesty.",
     "Our expectations of names are on display on the awnings and signboards all around us.",
-    "I analyzed more than 580,000 eponymns from a dataset of U.S. storefronts open at any point since 2004. To find names, I looked for words preceding an apostrophe-s and took steps to validate and deduplicate the data and account for several special cases, like when a name is referring to its location.",
+    "I analyzed more than 580,000 eponyms from a dataset of U.S. storefronts open at any point since 2004. To find names, I looked for words preceding an apostrophe-s and took steps to validate and deduplicate the data and account for several special cases, like when a name is referring to its location.",
     "The result underlines the specificity of our perceptions about who sells what."
   ],
   "gender": [
