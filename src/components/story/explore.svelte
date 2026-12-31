@@ -182,7 +182,7 @@
         border-radius: 6px;
         opacity: .5;
         white-space: nowrap;
-        font-size: clamp(12px, 3vw, 16px);
+        font-size: clamp(14px, 3vw, 18px);
     }
 
     .button.on {
@@ -357,6 +357,11 @@
     }
     /* intermediate with horiz scroll */
     @media (max-width: 1000px) {
+
+        .options-container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
         .modal {
             width: 94%;
             height: 90svh;
