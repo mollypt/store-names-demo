@@ -329,7 +329,7 @@ const dataNamesToIllustrationNames = {
 // pre-load images
 $effect(() => {
     const images = [
-        ...new Set(storePositions.map(point =>`${base}/img/uniques_full/${dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png`)
+        ...new Set(storePositions.map(point =>`${base}/img/uniques_full_small/${dataNamesToIllustrationNames[point.category] ?? "mechanic"}.webp`)
         )
     ];
     images.forEach(src => {
@@ -415,7 +415,7 @@ let hoveredCategory = $state(null);
 						>
 							<img
 								class="building"
-								src="{base}/img/uniques_full/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.png"
+								src="{base}/img/uniques_full_small/{dataNamesToIllustrationNames[point.category] ?? "mechanic"}.webp"
 								alt="storefront"
 								decoding="async"
 							/>
