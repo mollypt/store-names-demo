@@ -707,6 +707,12 @@ let hoveredCategory = $state(null);
 		font-family: "Atlas Grotesk";
 	}
 
+	.scrolly-outer {
+		justify-content: center !important;
+		text-align: center !important
+	}
+
+
 	/* Smaller screens */
 	@media (max-width: 700px) {
 		.chart-container {
